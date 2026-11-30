@@ -98,95 +98,116 @@
   <section id="architecture" class="block" aria-labelledby="arch-title">
     <h2 id="arch-title">Common-sense architecture, in practice</h2>
     <p class="sub">An agentic SOC that triages phishing detections on its own, while people stay in charge of the rules. Detection response rose from 30% to 99%.</p>
-    <svg class="flow" viewBox="0 0 960 450" role="img" aria-labelledby="flow-t flow-d">
+    <svg class="flow" viewBox="0 0 980 590" role="img" aria-labelledby="flow-t flow-d">
       <title id="flow-t">Agentic SOC workflow for phishing detections</title>
       <desc id="flow-d">A CrowdStrike phishing detection starts an AWS Step Functions and Lambda workflow. An agent in AWS Bedrock investigates the website and compares its findings to a decision matrix in S3 that the security team writes in JSON. The verdict, true or false positive, is applied to the detection in CrowdStrike with comments, and the team is emailed when the case needs escalation.</desc>
       <defs>
-        <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0 0 L10 5 L0 10 z" class="arrowhead"/>
-        </marker>
+        <linearGradient id="cardg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62e0d0" stop-opacity=".13"/><stop offset="1" stop-color="#62e0d0" stop-opacity=".03"/></linearGradient>
+        <linearGradient id="cardh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2b45a" stop-opacity=".18"/><stop offset="1" stop-color="#f2b45a" stop-opacity=".04"/></linearGradient>
+        <linearGradient id="cardx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa9f0" stop-opacity=".18"/><stop offset="1" stop-color="#5aa9f0" stop-opacity=".04"/></linearGradient>
+        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+        <marker id="arw-mach" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#62e0d0"/></marker>
+        <marker id="arw-human" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f2b45a"/></marker>
+        <marker id="arw-ext" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5aa9f0"/></marker>
       </defs>
 
-      <rect class="pill" x="595" y="6" width="150" height="34" rx="17"/>
-      <text class="pill-t" x="670" y="28" text-anchor="middle">Your security team</text>
-      <line class="link dashed" x1="670" y1="42" x2="670" y2="76" marker-end="url(#arw)"/>
-      <text class="note" x="682" y="64">writes the rules</text>
+      <text class="phase" x="98" y="146" text-anchor="middle">DETECT</text>
 
-      <g class="node">
-        <rect x="20" y="80" width="160" height="110" rx="14"/>
-        <text class="num" x="36" y="106">01</text>
-        <text class="ttl" x="36" y="132">CrowdStrike</text>
-        <text class="sub" x="36" y="156">Phishing detection</text>
-        <text class="sub" x="36" y="174">fires in the SIEM</text>
-      </g>
-      <g class="node">
-        <rect x="210" y="80" width="160" height="110" rx="14"/>
-        <text class="num" x="226" y="106">02</text>
-        <text class="ttl" x="226" y="132">Orchestration</text>
-        <text class="sub" x="226" y="156">Step Functions and</text>
-        <text class="sub" x="226" y="174">Lambda open a case</text>
-      </g>
-      <g class="node">
-        <rect x="400" y="80" width="160" height="110" rx="14"/>
-        <text class="num" x="416" y="106">03</text>
-        <text class="ttl" x="416" y="132">Bedrock agent</text>
-        <text class="sub" x="416" y="156">Investigates the</text>
-        <text class="sub" x="416" y="174">phishing website</text>
-      </g>
-      <g class="node key">
-        <rect x="590" y="80" width="160" height="110" rx="14"/>
-        <text class="num" x="606" y="106">04</text>
-        <text class="ttl" x="606" y="132">Decision matrix</text>
-        <text class="sub" x="606" y="156">JSON rules in S3,</text>
-        <text class="sub" x="606" y="174">written by people</text>
-      </g>
-      <g class="node">
-        <rect x="780" y="80" width="160" height="110" rx="14"/>
-        <text class="num" x="796" y="106">05</text>
-        <text class="ttl" x="796" y="132">Verdict</text>
-        <text class="sub" x="796" y="156">True or false</text>
-        <text class="sub" x="796" y="174">positive by the rules</text>
-      </g>
+      <rect class="aws" x="194" y="116" width="772" height="236" rx="22"/>
+      <text class="aws-t" x="214" y="140">AWS</text>
+      <text class="phase" x="384" y="146" text-anchor="middle">INVESTIGATE</text>
+      <text class="phase" x="766" y="146" text-anchor="middle">DECIDE</text>
+      <g class="chip"><rect x="211" y="304" width="170" height="30" rx="15"/><g class="ic mach" transform="translate(227 319)"><circle class="ic-bg" r="11"/><g class="ic-g" transform="scale(0.6)"><circle cx="-4" r="4.5"/><path d="M0.5 0 H10 M6.5 0 V4 M9.5 0 V3"/></g></g><text x="245" y="324">Secrets Manager</text></g>
+      <g class="chip"><rect x="393" y="304" width="140" height="30" rx="15"/><g class="ic mach" transform="translate(409 319)"><circle class="ic-bg" r="11"/><g class="ic-g" transform="scale(0.6)"><rect x="-9" y="-9" width="18" height="7.5" rx="2"/><rect x="-9" y="1.5" width="18" height="7.5" rx="2"/><path d="M-5.5 -5.2 H-5.3 M-5.5 5.3 H-5.3"/></g></g><text x="427" y="324">Custom EC2</text></g>
 
-      <line class="link" x1="180" y1="135" x2="208" y2="135" marker-end="url(#arw)"/>
-      <line class="link" x1="370" y1="135" x2="398" y2="135" marker-end="url(#arw)"/>
-      <line class="link" x1="560" y1="135" x2="588" y2="135" marker-end="url(#arw)"/>
-      <line class="link" x1="750" y1="135" x2="778" y2="135" marker-end="url(#arw)"/>
-      <line class="link" x1="860" y1="190" x2="860" y2="288" marker-end="url(#arw)"/>
+      <rect class="halo" x="601" y="168" width="140" height="112" rx="16" filter="url(#glow)"/>
 
-      <g class="node">
-        <rect x="780" y="290" width="160" height="110" rx="14"/>
-        <text class="num" x="796" y="316">06</text>
-        <text class="ttl" x="796" y="342">Action it</text>
-        <text class="sub" x="796" y="366">Resolve in CrowdStrike</text>
-        <text class="sub" x="796" y="384">and add comments</text>
+      <g class="card human"><rect class="cbg" x="576" y="6" width="190" height="52" rx="26"/><g class="ic human" transform="translate(604 32)"><circle class="ic-bg" r="16"/><g class="ic-g"><circle cy="-4.5" r="4.5"/><path d="M-9 10 C-8 3 -4.5 1.5 0 1.5 C4.5 1.5 8 3 9 10"/></g></g><text class="ttl" x="630" y="38">Security team</text></g>
+      <path class="track human dashed" d="M671 58 V156" marker-end="url(#arw-human)"/>
+      <path class="pulse human" d="M671 58 V156"/>
+      <text class="lbl human" x="683" y="92" text-anchor="start">writes the rules</text>
+      <g class="card ext ">
+        <rect class="cbg" x="20" y="160" width="156" height="128" rx="16"/>
+        <g class="ic ext" transform="translate(54 194)"><circle class="ic-bg" r="19"/><g class="ic-g"><path d="M0 -10 L8 -6.5 V0.5 C8 5.5 4.5 8.5 0 10.5 C-4.5 8.5 -8 5.5 -8 0.5 V-6.5 Z"/><path d="M0 -4.5 V1.5 M0 4.6 V5"/></g></g>
+        <text class="num" x="160" y="188" text-anchor="end">01</text>
+        <text class="ttl" x="36" y="242">CrowdStrike</text>
+        <text class="sub" x="36" y="262">Phishing detection</text>
+        <text class="sub" x="36" y="278">fires in the SIEM</text>
       </g>
-
-      <line class="link" x1="780" y1="345" x2="732" y2="345" marker-end="url(#arw)"/>
-      <g class="node">
-        <path d="M670 300 L730 345 L670 390 L610 345 Z"/>
-        <text class="ttl small" x="670" y="350" text-anchor="middle">Escalate?</text>
+      <g class="card mach ">
+        <rect class="cbg" x="211" y="160" width="156" height="128" rx="16"/>
+        <g class="ic mach" transform="translate(245 194)"><circle class="ic-bg" r="19"/><g class="ic-g"><circle cx="-6.5" cy="-5.5" r="3"/><circle cx="6.5" cy="-5.5" r="3"/><circle cx="0" cy="7" r="3"/><path d="M-3.5 -5.5 H3.5 M-5 -2.8 L-1.6 4.4 M5 -2.8 L1.6 4.4"/></g></g>
+        <text class="num" x="351" y="188" text-anchor="end">02</text>
+        <text class="ttl" x="227" y="242">Orchestration</text>
+        <text class="sub" x="227" y="262">Step Functions and</text>
+        <text class="sub" x="227" y="278">Lambda open a case</text>
       </g>
-      <line class="link" x1="610" y1="345" x2="562" y2="345" marker-end="url(#arw)"/>
-      <text class="note" x="586" y="335" text-anchor="middle">yes</text>
-      <line class="link" x1="670" y1="390" x2="670" y2="416" marker-end="url(#arw)"/>
-      <text class="note" x="670" y="438" text-anchor="middle">no: case closed</text>
-
-      <g class="node">
-        <rect x="400" y="290" width="160" height="110" rx="14"/>
-        <text class="num" x="416" y="316">07</text>
-        <text class="ttl" x="416" y="342">Email the team</text>
-        <text class="sub" x="416" y="366">Findings and verdict</text>
-        <text class="sub" x="416" y="384">for a human to act</text>
+      <g class="card mach ">
+        <rect class="cbg" x="402" y="160" width="156" height="128" rx="16"/>
+        <g class="ic mach" transform="translate(436 194)"><circle class="ic-bg" r="19"/><g class="ic-g"><path d="M-2 -10 C-1 -3.5 1 -1.5 7 -0.5 C1 0.5 -1 2.5 -2 9 C-3 2.5 -5 0.5 -11 -0.5 C-5 -1.5 -3 -3.5 -2 -10 Z"/><path d="M8 -9 V-3 M5 -6 H11"/></g></g>
+        <text class="num" x="542" y="188" text-anchor="end">03</text>
+        <text class="ttl" x="418" y="242">Bedrock agent</text>
+        <text class="sub" x="418" y="262">Investigates the</text>
+        <text class="sub" x="418" y="278">phishing website</text>
       </g>
-
-      <g class="support">
-        <rect x="20" y="290" width="330" height="110" rx="14"/>
-        <text class="ttl small" x="40" y="322">Supporting services</text>
-        <text class="sub" x="40" y="350">AWS Secrets Manager holds API credentials;</text>
-        <text class="sub" x="40" y="370">custom EC2 instances run supporting tooling.</text>
+      <g class="card mach key">
+        <rect class="cbg" x="593" y="160" width="156" height="128" rx="16"/>
+        <g class="ic mach" transform="translate(627 194)"><circle class="ic-bg" r="19"/><g class="ic-g"><path d="M-4 -10 C-8 -10 -7 -5 -7 -3 C-7 -1 -9 0 -10 0 C-9 0 -7 1 -7 3 C-7 5 -8 10 -4 10"/><path d="M4 -10 C8 -10 7 -5 7 -3 C7 -1 9 0 10 0 C9 0 7 1 7 3 C7 5 8 10 4 10"/><path d="M-2 0 H-1.8 M2 0 H2.2"/></g></g>
+        <text class="num" x="733" y="188" text-anchor="end">04</text>
+        <text class="ttl" x="609" y="242">Decision matrix</text>
+        <text class="sub" x="609" y="262">JSON rules in S3,</text>
+        <text class="sub" x="609" y="278">written by people</text>
       </g>
+      <g class="card mach ">
+        <rect class="cbg" x="784" y="160" width="156" height="128" rx="16"/>
+        <g class="ic mach" transform="translate(818 194)"><circle class="ic-bg" r="19"/><g class="ic-g"><path d="M0 -10 V9 M-6 9 H6 M-9 -6 H9"/><path d="M-9 -6 L-12 2 H-6 Z M9 -6 L6 2 H12 Z"/></g></g>
+        <text class="num" x="924" y="188" text-anchor="end">05</text>
+        <text class="ttl" x="800" y="242">Verdict</text>
+        <text class="sub" x="800" y="262">True or false</text>
+        <text class="sub" x="800" y="278">positive, by the rules</text>
+      </g>
+      <path class="track ext" d="M176 224 H207" marker-end="url(#arw-ext)"/>
+      <path class="pulse ext" d="M176 224 H207"/>
+      <path class="track mach" d="M367 224 H398" marker-end="url(#arw-mach)"/>
+      <path class="pulse mach" d="M367 224 H398"/>
+      <path class="track mach" d="M558 224 H589" marker-end="url(#arw-mach)"/>
+      <path class="pulse mach" d="M558 224 H589"/>
+      <path class="track mach" d="M749 224 H780" marker-end="url(#arw-mach)"/>
+      <path class="pulse mach" d="M749 224 H780"/>
+      <path class="track mach" d="M862 288 V406" marker-end="url(#arw-mach)"/>
+      <path class="pulse mach" d="M862 288 V406"/>
+      <g class="card mach ">
+        <rect class="cbg" x="784" y="410" width="156" height="128" rx="16"/>
+        <g class="ic mach" transform="translate(818 444)"><circle class="ic-bg" r="19"/><g class="ic-g"><circle r="10"/><path d="M-4.5 0.5 L-1 4 L5 -3.5"/></g></g>
+        <text class="num" x="924" y="438" text-anchor="end">06</text>
+        <text class="ttl" x="800" y="492">Action it</text>
+        <text class="sub" x="800" y="512">Resolve in CrowdStrike</text>
+        <text class="sub" x="800" y="528">and add comments</text>
+      </g>
+      <path class="track mach" d="M784 474 H727" marker-end="url(#arw-mach)"/>
+      <path class="pulse mach" d="M784 474 H727"/>
+      <g class="card mach"><path class="cbg" d="M671 424 L723 474 L671 524 L619 474 Z"/><text class="ttl sm" x="671" y="479" text-anchor="middle">Escalate?</text></g>
+      <path class="track human" d="M619 474 H562" marker-end="url(#arw-human)"/>
+      <path class="pulse human" d="M619 474 H562"/>
+      <text class="lbl human" x="588" y="464" text-anchor="middle">yes</text>
+      <path class="track mach" d="M671 524 V560" marker-end="url(#arw-mach)"/>
+      <path class="pulse mach" d="M671 524 V560"/>
+      <text class="lbl mach" x="683" y="552" text-anchor="start">no: case closed</text>
+      <g class="card human ">
+        <rect class="cbg" x="402" y="410" width="156" height="128" rx="16"/>
+        <g class="ic human" transform="translate(436 444)"><circle class="ic-bg" r="19"/><g class="ic-g"><rect x="-10" y="-7" width="20" height="14" rx="2.5"/><path d="M-9 -5.5 L0 1.5 L9 -5.5"/></g></g>
+        <text class="num" x="542" y="438" text-anchor="end">07</text>
+        <text class="ttl" x="418" y="492">Email the team</text>
+        <text class="sub" x="418" y="512">Findings and verdict</text>
+        <text class="sub" x="418" y="528">for a human to act</text>
+      </g>
+      <path class="track human dashed" d="M402 474 H224" marker-end="url(#arw-human)"/>
+      <path class="pulse human" d="M402 474 H224"/>
+      <text class="lbl human" x="311" y="464" text-anchor="middle">escalation</text>
+      <text class="phase" x="671" y="396" text-anchor="middle">RESPOND</text>
+      <g class="card human"><rect class="cbg" x="20" y="430" width="196" height="88" rx="16"/><g class="ic human" transform="translate(54 474)"><circle class="ic-bg" r="19"/><g class="ic-g"><circle cy="-4.5" r="4.5"/><path d="M-9 10 C-8 3 -4.5 1.5 0 1.5 C4.5 1.5 8 3 9 10"/></g></g><text class="ttl sm" x="84" y="470">On-call analyst</text><text class="sub" x="84" y="490">Reviews and acts</text></g>
     </svg>
+    <ul class="flow-legend"><li class="l-ext">Your security tools</li><li class="l-mach">Automated by the agent</li><li class="l-human">People in the loop</li></ul>
     <ol class="flow-list">
       <li><strong>CrowdStrike</strong> raises a phishing detection in the SIEM.</li>
       <li><strong>Step Functions and Lambda</strong> open a case and start the agent.</li>

@@ -279,23 +279,47 @@ a:focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; }
 #architecture .sub { margin-bottom: 2rem; }
 .flow { width: 100%; height: auto; display: block; overflow: visible; }
 .flow text { font-family: var(--body); }
-.flow .node rect, .flow .node path {
-  fill: rgba(232, 243, 242, 0.04);
-  stroke: rgba(98, 224, 208, 0.35);
-  stroke-width: 1.2;
-}
-.flow .key rect { fill: rgba(98, 224, 208, 0.1); stroke: var(--glow); stroke-width: 2; }
-.flow .support rect { fill: none; stroke: rgba(163, 188, 198, 0.35); stroke-dasharray: 5 5; }
-.flow .num { fill: var(--glow); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; }
+.flow .phase { fill: var(--mist); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; opacity: 0.7; }
+.flow .aws { fill: rgba(90, 169, 240, 0.04); stroke: rgba(90, 169, 240, 0.35); stroke-width: 1.2; stroke-dasharray: 6 6; }
+.flow .aws-t { fill: #5aa9f0; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; }
+.flow .chip rect { fill: rgba(232, 243, 242, 0.05); stroke: rgba(163, 188, 198, 0.3); }
+.flow .chip text { fill: var(--mist); font-size: 12.5px; font-weight: 500; }
+.flow .card .cbg { stroke-width: 1.2; }
+.flow .mach .cbg { fill: url(#cardg); stroke: rgba(98, 224, 208, 0.4); }
+.flow .human .cbg { fill: url(#cardh); stroke: rgba(242, 180, 90, 0.55); }
+.flow .ext .cbg { fill: url(#cardx); stroke: rgba(90, 169, 240, 0.55); }
+.flow .key .cbg { stroke: var(--glow); stroke-width: 2; }
+.flow .halo { fill: var(--glow); opacity: 0.22; }
+.flow .ic-bg { stroke: none; }
+.flow .ic-g { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.flow .ic.mach .ic-bg { fill: rgba(98, 224, 208, 0.16); }
+.flow .ic.mach .ic-g { stroke: var(--glow); }
+.flow .ic.human .ic-bg { fill: rgba(242, 180, 90, 0.18); }
+.flow .ic.human .ic-g { stroke: #f2b45a; }
+.flow .ic.ext .ic-bg { fill: rgba(90, 169, 240, 0.18); }
+.flow .ic.ext .ic-g { stroke: #5aa9f0; }
+.flow .num { fill: var(--mist); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; opacity: 0.75; }
 .flow .ttl { fill: var(--foam); font-family: var(--display); font-size: 17px; font-weight: 600; }
-.flow .ttl.small { font-size: 15px; }
+.flow .ttl.sm { font-size: 15px; }
 .flow .sub { fill: var(--mist); font-size: 12.5px; }
-.flow .note { fill: var(--glow); font-size: 12.5px; font-weight: 500; }
-.flow .link { stroke: var(--glow); stroke-width: 1.6; }
-.flow .dashed { stroke-dasharray: 4 4; }
-.flow .arrowhead { fill: var(--glow); }
-.flow .pill { fill: var(--glow); }
-.flow .pill-t { fill: var(--abyss); font-size: 13px; font-weight: 600; }
+.flow .lbl { font-size: 12.5px; font-weight: 500; }
+.flow .lbl.mach { fill: var(--glow); }
+.flow .lbl.human { fill: #f2b45a; }
+.flow .track { fill: none; stroke-width: 1.6; opacity: 0.55; }
+.flow .track.mach { stroke: var(--glow); }
+.flow .track.human { stroke: #f2b45a; }
+.flow .track.ext { stroke: #5aa9f0; }
+.flow .track.dashed { stroke-dasharray: 4 5; }
+.flow .pulse { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 14; animation: pulse 1.4s linear infinite; }
+.flow .pulse.mach { stroke: var(--glow); }
+.flow .pulse.human { stroke: #f2b45a; }
+.flow .pulse.ext { stroke: #5aa9f0; }
+@keyframes pulse { to { stroke-dashoffset: -16; } }
+.flow-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 1.5rem; color: var(--mist); font-size: 0.9rem; }
+.flow-legend li::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.5rem; vertical-align: 0.05em; }
+.flow-legend .l-ext::before { background: #5aa9f0; }
+.flow-legend .l-mach::before { background: var(--glow); }
+.flow-legend .l-human::before { background: #f2b45a; }
 
 .flow-list { display: none; }
 
@@ -330,7 +354,7 @@ a:focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; }
 }
 
 @media (max-width: 720px) {
-  .flow { display: none; }
+  .flow, .flow-legend { display: none; }
   .flow-list {
     display: block;
     list-style: none;
@@ -361,5 +385,6 @@ a:focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .stream { animation: none; }
+  .stream, .flow .pulse { animation: none; }
+  .flow .pulse { display: none; }
 }
