@@ -261,6 +261,44 @@ a:focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; }
 #process { padding-top: 4rem; }
 .minor { font-family: var(--display); font-weight: 600; font-size: 1.25rem; margin: 3rem 0 1rem; }
 
+/* Logo strip */
+.logos { margin-bottom: 3rem; }
+.logos p { color: var(--mist); font-size: 0.9rem; letter-spacing: 0.04em; margin-bottom: 1rem; }
+.logos ul {
+  list-style: none;
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 1.75rem 3rem;
+}
+.logos img { display: block; width: auto; opacity: 0.72; transition: opacity 0.2s; }
+.logos img:hover { opacity: 1; }
+.logos .logo-wide { height: 26px; }
+.logos img[alt="Nature’s Bounty"] { height: 30px; }
+.logos .logo-tall { height: 40px; }
+
+/* Architecture diagram */
+#architecture .sub { margin-bottom: 2rem; }
+.flow { width: 100%; height: auto; display: block; overflow: visible; }
+.flow text { font-family: var(--body); }
+.flow .node rect, .flow .node path {
+  fill: rgba(232, 243, 242, 0.04);
+  stroke: rgba(98, 224, 208, 0.35);
+  stroke-width: 1.2;
+}
+.flow .key rect { fill: rgba(98, 224, 208, 0.1); stroke: var(--glow); stroke-width: 2; }
+.flow .support rect { fill: none; stroke: rgba(163, 188, 198, 0.35); stroke-dasharray: 5 5; }
+.flow .num { fill: var(--glow); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; }
+.flow .ttl { fill: var(--foam); font-family: var(--display); font-size: 17px; font-weight: 600; }
+.flow .ttl.small { font-size: 15px; }
+.flow .sub { fill: var(--mist); font-size: 12.5px; }
+.flow .note { fill: var(--glow); font-size: 12.5px; font-weight: 500; }
+.flow .link { stroke: var(--glow); stroke-width: 1.6; }
+.flow .dashed { stroke-dasharray: 4 4; }
+.flow .arrowhead { fill: var(--glow); }
+.flow .pill { fill: var(--glow); }
+.flow .pill-t { fill: var(--abyss); font-size: 13px; font-weight: 600; }
+
+.flow-list { display: none; }
+
 /* Optional logos inside a tag: <li><img src="logos/okta.svg" alt="">Okta</li> */
 .tags li { display: inline-flex; align-items: center; }
 .tags img {
@@ -289,6 +327,36 @@ a:focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; }
     padding: 0 0 3.5rem 4.25rem;
   }
   .stop::before, .stop:nth-of-type(even)::before { left: 22px; right: auto; }
+}
+
+@media (max-width: 720px) {
+  .flow { display: none; }
+  .flow-list {
+    display: block;
+    list-style: none;
+    counter-reset: step;
+    border-left: 2px solid rgba(98, 224, 208, 0.35);
+    margin-left: 0.5rem;
+  }
+  .flow-list li {
+    position: relative;
+    counter-increment: step;
+    padding: 0 0 1.25rem 2.25rem;
+    color: var(--mist);
+  }
+  .flow-list li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute; left: -1.05rem; top: 0;
+    width: 2rem; height: 1.6rem;
+    background: var(--deep);
+    color: var(--glow);
+    font-size: 0.8rem; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .flow-list strong { color: var(--foam); }
+  .logos ul { gap: 1.5rem 2rem; }
+  .logos .logo-wide { height: 20px; }
+  .logos .logo-tall { height: 32px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

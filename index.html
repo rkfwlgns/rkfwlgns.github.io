@@ -33,11 +33,20 @@
   </header>
 
   <section id="results" class="block" aria-labelledby="results-title">
+    <div class="logos" aria-label="Experience at">
+      <p>Experience at</p>
+      <ul>
+        <li><img src="images/logo-chainalysis.png" alt="Chainalysis" class="logo-wide"></li>
+        <li><img src="images/logo-natures-bounty.png" alt="Nature’s Bounty" class="logo-wide"></li>
+        <li><img src="images/logo-apple.png" alt="Apple" class="logo-tall"></li>
+        <li><img src="images/logo-geek-squad.png" alt="Geek Squad" class="logo-tall"></li>
+      </ul>
+    </div>
     <h2 id="results-title">Results, not reports</h2>
     <ul class="stats">
       <li><strong>6 months</strong><span>to CMMC certification, against a typical two-year timeline</span></li>
       <li><strong>$27M</strong><span>U.S. Space Force contract cleared once compliance was in place</span></li>
-      <li><strong>99%</strong><span>faster mean time to respond with agentic AI workflows</span></li>
+      <li><strong>99%</strong><span>of SIEM detections now get a response, up from 30%, with agentic AI</span></li>
       <li><strong>90%</strong><span>fewer patch failures across a zero-trust device fleet</span></li>
     </ul>
 
@@ -84,6 +93,109 @@
         <ul class="tags"><li>Strategy</li><li>Roadmaps</li><li>Vendor selection</li></ul>
       </article>
     </div>
+  </section>
+
+  <section id="architecture" class="block" aria-labelledby="arch-title">
+    <h2 id="arch-title">Common-sense architecture, in practice</h2>
+    <p class="sub">An agentic SOC that triages phishing detections on its own, while people stay in charge of the rules. Detection response rose from 30% to 99%.</p>
+    <svg class="flow" viewBox="0 0 960 450" role="img" aria-labelledby="flow-t flow-d">
+      <title id="flow-t">Agentic SOC workflow for phishing detections</title>
+      <desc id="flow-d">A CrowdStrike phishing detection starts an AWS Step Functions and Lambda workflow. An agent in AWS Bedrock investigates the website and compares its findings to a decision matrix in S3 that the security team writes in JSON. The verdict, true or false positive, is applied to the detection in CrowdStrike with comments, and the team is emailed when the case needs escalation.</desc>
+      <defs>
+        <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" class="arrowhead"/>
+        </marker>
+      </defs>
+
+      <rect class="pill" x="595" y="6" width="150" height="34" rx="17"/>
+      <text class="pill-t" x="670" y="28" text-anchor="middle">Your security team</text>
+      <line class="link dashed" x1="670" y1="42" x2="670" y2="76" marker-end="url(#arw)"/>
+      <text class="note" x="682" y="64">writes the rules</text>
+
+      <g class="node">
+        <rect x="20" y="80" width="160" height="110" rx="14"/>
+        <text class="num" x="36" y="106">01</text>
+        <text class="ttl" x="36" y="132">CrowdStrike</text>
+        <text class="sub" x="36" y="156">Phishing detection</text>
+        <text class="sub" x="36" y="174">fires in the SIEM</text>
+      </g>
+      <g class="node">
+        <rect x="210" y="80" width="160" height="110" rx="14"/>
+        <text class="num" x="226" y="106">02</text>
+        <text class="ttl" x="226" y="132">Orchestration</text>
+        <text class="sub" x="226" y="156">Step Functions and</text>
+        <text class="sub" x="226" y="174">Lambda open a case</text>
+      </g>
+      <g class="node">
+        <rect x="400" y="80" width="160" height="110" rx="14"/>
+        <text class="num" x="416" y="106">03</text>
+        <text class="ttl" x="416" y="132">Bedrock agent</text>
+        <text class="sub" x="416" y="156">Investigates the</text>
+        <text class="sub" x="416" y="174">phishing website</text>
+      </g>
+      <g class="node key">
+        <rect x="590" y="80" width="160" height="110" rx="14"/>
+        <text class="num" x="606" y="106">04</text>
+        <text class="ttl" x="606" y="132">Decision matrix</text>
+        <text class="sub" x="606" y="156">JSON rules in S3,</text>
+        <text class="sub" x="606" y="174">written by people</text>
+      </g>
+      <g class="node">
+        <rect x="780" y="80" width="160" height="110" rx="14"/>
+        <text class="num" x="796" y="106">05</text>
+        <text class="ttl" x="796" y="132">Verdict</text>
+        <text class="sub" x="796" y="156">True or false</text>
+        <text class="sub" x="796" y="174">positive by the rules</text>
+      </g>
+
+      <line class="link" x1="180" y1="135" x2="208" y2="135" marker-end="url(#arw)"/>
+      <line class="link" x1="370" y1="135" x2="398" y2="135" marker-end="url(#arw)"/>
+      <line class="link" x1="560" y1="135" x2="588" y2="135" marker-end="url(#arw)"/>
+      <line class="link" x1="750" y1="135" x2="778" y2="135" marker-end="url(#arw)"/>
+      <line class="link" x1="860" y1="190" x2="860" y2="288" marker-end="url(#arw)"/>
+
+      <g class="node">
+        <rect x="780" y="290" width="160" height="110" rx="14"/>
+        <text class="num" x="796" y="316">06</text>
+        <text class="ttl" x="796" y="342">Action it</text>
+        <text class="sub" x="796" y="366">Resolve in CrowdStrike</text>
+        <text class="sub" x="796" y="384">and add comments</text>
+      </g>
+
+      <line class="link" x1="780" y1="345" x2="732" y2="345" marker-end="url(#arw)"/>
+      <g class="node">
+        <path d="M670 300 L730 345 L670 390 L610 345 Z"/>
+        <text class="ttl small" x="670" y="350" text-anchor="middle">Escalate?</text>
+      </g>
+      <line class="link" x1="610" y1="345" x2="562" y2="345" marker-end="url(#arw)"/>
+      <text class="note" x="586" y="335" text-anchor="middle">yes</text>
+      <line class="link" x1="670" y1="390" x2="670" y2="416" marker-end="url(#arw)"/>
+      <text class="note" x="670" y="438" text-anchor="middle">no: case closed</text>
+
+      <g class="node">
+        <rect x="400" y="290" width="160" height="110" rx="14"/>
+        <text class="num" x="416" y="316">07</text>
+        <text class="ttl" x="416" y="342">Email the team</text>
+        <text class="sub" x="416" y="366">Findings and verdict</text>
+        <text class="sub" x="416" y="384">for a human to act</text>
+      </g>
+
+      <g class="support">
+        <rect x="20" y="290" width="330" height="110" rx="14"/>
+        <text class="ttl small" x="40" y="322">Supporting services</text>
+        <text class="sub" x="40" y="350">AWS Secrets Manager holds API credentials;</text>
+        <text class="sub" x="40" y="370">custom EC2 instances run supporting tooling.</text>
+      </g>
+    </svg>
+    <ol class="flow-list">
+      <li><strong>CrowdStrike</strong> raises a phishing detection in the SIEM.</li>
+      <li><strong>Step Functions and Lambda</strong> open a case and start the agent.</li>
+      <li><strong>The Bedrock agent</strong> investigates the phishing website.</li>
+      <li><strong>The decision matrix</strong>, JSON rules in S3 written by your team, judges the findings.</li>
+      <li><strong>A verdict</strong>: true or false positive, by your team’s rules.</li>
+      <li><strong>The detection is actioned</strong> in CrowdStrike, with comments added.</li>
+      <li><strong>The team is emailed</strong> when the case needs escalation.</li>
+    </ol>
   </section>
 
   <section id="process" aria-labelledby="process-title">
