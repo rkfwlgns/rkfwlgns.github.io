@@ -30,10 +30,17 @@ a:focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; }
   margin: 0 auto;
   padding: 18vh 1.5rem 6rem;
 }
+.eyebrow {
+  color: var(--glow);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 1.25rem;
+}
 .hero h1 {
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(3rem, 9vw, 6rem);
+  font-size: clamp(2.6rem, 6.5vw, 4.6rem);
+  max-width: 15em;
   line-height: 1.02;
   letter-spacing: -0.02em;
   margin-bottom: 1.5rem;
@@ -196,6 +203,63 @@ a:focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; }
 .links a:hover { color: var(--glow); }
 .source { margin-left: 0.75rem; color: var(--glow); font-weight: 500; }
 .links p { color: var(--mist); max-width: 34em; margin-top: 0.25rem; }
+
+.statement {
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  line-height: 1.4;
+  max-width: 30em;
+  margin-bottom: 3rem;
+}
+.sub { color: var(--mist); max-width: 34em; margin-bottom: 2.5rem; }
+.block h2 { margin-bottom: 1.5rem; }
+
+/* Results */
+.stats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3.5rem;
+}
+.stats strong {
+  display: block;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 5vw, 3.2rem);
+  line-height: 1.1;
+  color: var(--glow);
+}
+.stats span { color: var(--mist); }
+
+.feature, .service {
+  background: rgba(232, 243, 242, 0.035);
+  border: 1px solid rgba(98, 224, 208, 0.16);
+  border-radius: 18px;
+}
+.feature { padding: 2.25rem; }
+.feature h3, .service h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.feature h3 { font-size: 1.6rem; margin-bottom: 0.9rem; }
+.feature p:not(.where) { max-width: 38em; margin-bottom: 0.5rem; }
+
+/* Services */
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.5rem;
+}
+.service { padding: 1.75rem; display: flex; flex-direction: column; }
+.service h3 { font-size: 1.3rem; margin-bottom: 0.75rem; }
+.service .for { color: var(--glow); margin-bottom: 0.75rem; }
+.service p:not(.for) { color: var(--mist); }
+.service .tags { margin-top: auto; padding-top: 1.1rem; }
+
+#process { padding-top: 4rem; }
+.minor { font-family: var(--display); font-weight: 600; font-size: 1.25rem; margin: 3rem 0 1rem; }
 
 /* Optional logos inside a tag: <li><img src="logos/okta.svg" alt="">Okta</li> */
 .tags li { display: inline-flex; align-items: center; }
