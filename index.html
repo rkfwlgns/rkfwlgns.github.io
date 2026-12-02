@@ -3,112 +3,96 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alexander J. Kal | Cybersecurity Consulting</title>
-  <meta name="description" content="Cybersecurity consulting for growing companies, defense contractors, and large enterprises: stronger security posture through common-sense architecture, audit readiness, zero-trust, device management, and agentic AI security operations, made easy to use." />
+  <title>Alexander Kal | Cybersecurity</title>
+  <meta name="description" content="Cybersecurity for growing companies, defense contractors, and large enterprises: SOC, incident response, zero trust, compliance, and agentic AI. Vlogs, write-ups, and threat research from Alexander Kal." />
+  <meta name="theme-color" content="#0E1726" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Sans+KR:wght@700&text=%EA%B0%88%EC%A7%80%ED%9B%88&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="hero">
-    <p class="eyebrow">Alexander J. Kal · Cybersecurity consulting</p>
-    <h1>Strong cybersecurity, made simple and efficient.</h1>
-    <p class="lead">I help growing companies, defense contractors, and large enterprises strengthen their cybersecurity posture through common-sense architecture, whether an audit is on the calendar or not. The best protection is the kind your team can actually use, so everything I build is designed to be easy to live with.</p>
-    <ul class="focus">
-      <li>CISSP</li>
-      <li>CrowdStrike Falcon Administrator</li>
-      <li>Jamf Pro 300</li>
-      <li>Okta Certified Administrator</li>
-      <li>AWS Solutions Architect</li>
-    </ul>
-    <p class="actions">
-      <a class="btn" href="#contact">Book a consultation</a>
-      <a class="btn ghost" href="#services">Services</a>
-      <a class="btn ghost" href="#process">How it works</a>
-      <a class="btn ghost" href="#results">Results</a>
-      <a class="btn ghost" href="#about">About</a>
-    </p>
+  <header class="top">
+    <a class="wordmark" href="#">Alexander Kal</a>
+    <nav aria-label="Sections">
+      <a href="#work">Latest</a>
+      <a href="#services">Services</a>
+      <a href="#path">Path</a>
+      <a class="nav-cta" href="#join">Get updates</a>
+    </nav>
   </header>
 
-  <section id="results" class="block" aria-labelledby="results-title">
-    <div class="logos" aria-label="Experience at">
-      <p>Experience at</p>
-      <ul>
-        <li><img src="images/logo-chainalysis.png" alt="Chainalysis" class="logo-wide"></li>
-        <li><img src="images/logo-natures-bounty.png" alt="Nature’s Bounty" class="logo-wide"></li>
-        <li><img src="images/logo-apple.png" alt="Apple" class="logo-tall"></li>
-        <li><img src="images/logo-geek-squad.png" alt="Geek Squad" class="logo-tall"></li>
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-photo" src="images/hero-point.jpg" alt="Alexander smiling and pointing during a breaking battle, with the crowd watching" width="2200" height="1467" fetchpriority="high">
+    <div class="hero-copy">
+      <h1 id="hero-title">Strong cybersecurity, made simple and efficient.</h1>
+      <p class="lead">I help growing companies, defense contractors, and large enterprises strengthen their cybersecurity posture through common-sense architecture, whether an audit is on the calendar or not.</p>
+      <!-- Kit sign-up form (form 10272341). -->
+      <form class="signup" action="https://app.kit.com/forms/10272341/subscriptions" method="post">
+        <label class="sr" for="email-top">Your email</label>
+        <input id="email-top" type="email" name="email_address" placeholder="you@company.com" autocomplete="email" required>
+        <button type="submit">Book a conversation</button>
+      </form>
+      <p class="fine" data-note>One email to book a time, then occasional updates. Unsubscribe anytime.</p>
+      <p class="done" data-done hidden role="status">You’re in. <a href="https://calendar.app.google/YQpWHLyhK7aQNVN4A" target="_blank" rel="noopener">Pick a time for our conversation</a>, and check your inbox to confirm your subscription.</p>
+
+      <ul class="certs" aria-label="Certifications">
+        <li>CISSP</li><li>CrowdStrike Falcon Administrator</li><li>Jamf Pro 300</li><li>Okta Certified Administrator</li><li>AWS Solutions Architect Associate</li>
       </ul>
     </div>
-    <h2 id="results-title">Results, not reports</h2>
-    <ul class="stats">
-      <li><strong>6 months</strong><span>to CMMC certification, against a typical two-year timeline</span></li>
-      <li><strong>$27M</strong><span>U.S. Space Force contract cleared once compliance was in place</span></li>
-      <li><strong>99%</strong><span>of SIEM detections now get a response, up from 30%, with agentic AI</span></li>
-      <li><strong>90%</strong><span>fewer patch failures across a zero-trust device fleet</span></li>
-    </ul>
-
-    <article class="feature">
-      <p class="where">Case study</p>
-      <h3>Slingshot Aerospace: CMMC in six months, then a $27M contract</h3>
-      <p>Slingshot needed CMMC to stay eligible for defense work, and its staff and contractors were on standard browsers with no control over where sensitive data went. I led the move to the Island enterprise browser across all 260 users. Slingshot reached Level 1 by year end and Level 2 shortly after, won an 18-month Space Force contract, and estimates nearly $1 million a year in savings.</p>
-      <a class="btn ghost" href="https://www.island.io/customer-stories/slingshot-aerospace" target="_blank" rel="noopener">Read the full story</a>
-    </article>
   </section>
 
-  <section id="services" class="block" aria-labelledby="services-title">
-    <h2 id="services-title">Services</h2>
-    <p class="sub">Each engagement is scoped to a specific outcome: a stronger baseline, a passed audit, a deployment, or a working system your team can run.</p>
-    <div class="services">
-      <article class="service">
-        <h3>Compliance and audit readiness</h3>
-        <p class="for">For companies facing SOC 2, CMMC, or a customer security review, without a two-year project.</p>
-        <p>Gap assessment, policies and system security plan, control implementation, and audit preparation.</p>
-        <ul class="tags"><li>CMMC</li><li>SOC 2</li><li>Vanta</li><li>Purview</li></ul>
-      </article>
-      <article class="service">
-        <h3>Zero-trust and identity</h3>
-        <p class="for">For growing companies whose access controls haven’t kept up with their headcount.</p>
-        <p>Single sign-on and MFA, least-privilege access, secure browser and network controls for staff and contractors.</p>
-        <ul class="tags"><li>Okta</li><li>Entra</li><li>Zscaler</li><li>Island Browser</li></ul>
-      </article>
-      <article class="service">
-        <h3>Endpoint and device management</h3>
-        <p class="for">For Mac and Windows fleets that need to be patched, compliant, and provable to an auditor.</p>
-        <p>MDM rollout, patching automation, EDR deployment, and device compliance frameworks.</p>
-        <ul class="tags"><li>Jamf Pro</li><li>Intune</li><li>CrowdStrike</li><li>Automox</li><li>Addigy</li><li>RipplingIT</li></ul>
-      </article>
-      <article class="service">
-        <h3>Agentic AI for security operations</h3>
-        <p class="for">For lean security teams buried in alerts and manual triage.</p>
-        <p>AI workflows that investigate, enrich, and route alerts, built on your existing tools and cloud.</p>
-        <ul class="tags"><li>Agentic AI</li><li>AWS</li><li>Rapid7</li><li>Horizon3</li><li>JFrog</li></ul>
-      </article>
-      <article class="service">
-        <h3>Security posture assessment and leadership</h3>
-        <p class="for">For any growing company that wants to know where it stands and what to fix first, audit or not.</p>
-        <p>Security roadmap, vendor selection, audit ownership, and reporting to leadership and investors.</p>
-        <ul class="tags"><li>Strategy</li><li>Roadmaps</li><li>Vendor selection</li></ul>
-      </article>
+  <section id="work" class="band" aria-labelledby="work-title">
+    <div class="band-head">
+      <h2 id="work-title">Latest from me</h2>
+      <p>Vlogs, write-ups, projects, and threat research. Newest first.</p>
+      <div class="arrows" data-for="work-track">
+        <button type="button" class="arrow" data-dir="-1" aria-label="Scroll back">‹</button>
+        <button type="button" class="arrow" data-dir="1" aria-label="Scroll forward">›</button>
+      </div>
     </div>
+    <ul class="track" id="work-track" tabindex="0" aria-label="Latest content">
+      <!-- The vlog card stays first. To add posts, edit content.json. -->
+      <li class="item video">
+        <div class="frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUC27iWWcvV3YH_7aDHksTEw" title="Latest Kal Technology vlogs" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p class="kind">Vlog</p>
+        <h3>Latest from the channel</h3>
+        <p>Free advice, my thought process, and projects from all corners of cybersecurity.</p>
+        <a class="more" href="https://www.youtube.com/@kaltechnology" target="_blank" rel="noopener">Watch on YouTube</a>
+      </li>
+
+      <!-- Everything else here comes from content.json and your newest GitHub repos. -->
+      <li class="item browse" id="browse-card">
+        <p class="kind">GitHub</p>
+        <h3>All my projects</h3>
+        <p>Security tooling, automation, and agentic AI builds, shared in the open.</p>
+        <a class="more" href="https://github.com/rkfwlgns" target="_blank" rel="noopener">Browse my repositories</a>
+      </li>
+    </ul>
   </section>
 
-  <section id="architecture" class="block" aria-labelledby="arch-title">
+  <section id="architecture" class="section" aria-labelledby="arch-title">
     <h2 id="arch-title">Common-sense architecture, in practice</h2>
-    <p class="sub">An agentic SOC that triages phishing detections on its own, while people stay in charge of the rules. Detection response rose from 30% to 99%.</p>
+    <p class="sub">An agentic SOC I built on AWS. It triages phishing detections around the clock while people stay in charge of the rules.</p>
+    <dl class="arch-stats">
+      <div><dt>30% <span aria-hidden="true">→</span><span class="sr">to</span> 99%</dt><dd>of SIEM detections now get a response</dd></div>
+      <div><dt>$900K</dt><dd>a year in 24/7 analyst coverage saved on detection triage</dd></div>
+      <div><dt>$1.9M</dt><dd>in estimated annual savings from automation and smarter tooling</dd></div>
+    </dl>
     <svg class="flow" viewBox="0 0 980 590" role="img" aria-labelledby="flow-t flow-d">
       <title id="flow-t">Agentic SOC workflow for phishing detections</title>
       <desc id="flow-d">A CrowdStrike phishing detection starts an AWS Step Functions and Lambda workflow. An agent in AWS Bedrock investigates the website and compares its findings to a decision matrix in S3 that the security team writes in JSON. The verdict, true or false positive, is applied to the detection in CrowdStrike with comments, and the team is emailed when the case needs escalation.</desc>
       <defs>
-        <linearGradient id="cardg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62e0d0" stop-opacity=".13"/><stop offset="1" stop-color="#62e0d0" stop-opacity=".03"/></linearGradient>
-        <linearGradient id="cardh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2b45a" stop-opacity=".18"/><stop offset="1" stop-color="#f2b45a" stop-opacity=".04"/></linearGradient>
-        <linearGradient id="cardx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa9f0" stop-opacity=".18"/><stop offset="1" stop-color="#5aa9f0" stop-opacity=".04"/></linearGradient>
+        <linearGradient id="cardg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3A25F" stop-opacity=".13"/><stop offset="1" stop-color="#E3A25F" stop-opacity=".03"/></linearGradient>
+        <linearGradient id="cardh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EE6B5C" stop-opacity=".18"/><stop offset="1" stop-color="#EE6B5C" stop-opacity=".04"/></linearGradient>
+        <linearGradient id="cardx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FB6DC" stop-opacity=".18"/><stop offset="1" stop-color="#8FB6DC" stop-opacity=".04"/></linearGradient>
         <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
-        <marker id="arw-mach" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#62e0d0"/></marker>
-        <marker id="arw-human" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f2b45a"/></marker>
-        <marker id="arw-ext" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5aa9f0"/></marker>
+        <marker id="arw-mach" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E3A25F"/></marker>
+        <marker id="arw-human" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#EE6B5C"/></marker>
+        <marker id="arw-ext" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8FB6DC"/></marker>
       </defs>
 
       <text class="phase" x="98" y="146" text-anchor="middle">DETECT</text>
@@ -217,107 +201,237 @@
       <li><strong>The detection is actioned</strong> in CrowdStrike, with comments added.</li>
       <li><strong>The team is emailed</strong> when the case needs escalation.</li>
     </ol>
+
   </section>
 
-  <section id="process" aria-labelledby="process-title">
-    <div class="intro">
-      <h2 id="process-title">How an engagement works</h2>
-      <p>One clear path from the first call to a system your team owns.</p>
-    </div>
-
-    <div class="river">
-      <svg class="river-line" viewBox="0 0 60 1000" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="flow" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#3b8fd9"/>
-            <stop offset="1" stop-color="#62e0d0"/>
-          </linearGradient>
-        </defs>
-        <path class="bed" d="M30 0 Q38 31 30 62.5 T30 125 T30 187.5 T30 250 T30 312.5 T30 375 T30 437.5 T30 500 T30 562.5 T30 625 T30 687.5 T30 750 T30 812.5 T30 875 T30 937.5 T30 1000"/>
-        <path class="stream" d="M30 0 Q38 31 30 62.5 T30 125 T30 187.5 T30 250 T30 312.5 T30 375 T30 437.5 T30 500 T30 562.5 T30 625 T30 687.5 T30 750 T30 812.5 T30 875 T30 937.5 T30 1000"/>
-      </svg>
-
-      <article class="stop">
-        <p class="where">Step 1</p>
-        <h3>Discovery call</h3>
-        <p>We talk through your goals and what’s driving them: growth, a new customer, an audit, an incident, or simply wanting to be safer.</p>
-      </article>
-
-      <article class="stop">
-        <p class="where">Step 2</p>
-        <h3>Assessment</h3>
-        <p>I review your identity, devices, network, and policies, against a framework if you need one or against real-world risk if you don’t.</p>
-      </article>
-
-      <article class="stop">
-        <p class="where">Step 3</p>
-        <h3>Roadmap and proposal</h3>
-        <p>You get a prioritized plan with a fixed scope, cost, and timeline, so you know exactly what you’re buying.</p>
-      </article>
-
-      <article class="stop">
-        <p class="where">Step 4</p>
-        <h3>Implementation</h3>
-        <p>I deploy and configure the controls and tools, working alongside your team rather than around it.</p>
-      </article>
-
-      <article class="stop current">
-        <p class="where">Step 5</p>
-        <h3>Audit and handoff</h3>
-        <p>Documentation, training, and audit support where needed, so your team can run it. Ongoing support is available if you want it.</p>
-      </article>
-    </div>
+  <section id="services" class="section" aria-labelledby="services-title">
+    <h2 id="services-title">What I can do for you</h2>
+    <dl class="services">
+      <div>
+        <dt>Security operations and incident response</dt>
+        <dd>A SOC that catches what matters and responds fast: SIEM detection and response, threat detection, insider risk, DLP, vulnerability management, penetration testing, and disaster recovery. <span class="tools">CrowdStrike · Rapid7 · Horizon3 · Datadog</span></dd>
+      </div>
+      <div>
+        <dt>Agentic AI for security operations</dt>
+        <dd>AI workflows that investigate, enrich, and route alerts around the clock on your existing tools and cloud, with your team writing the rules. <span class="tools">AWS Bedrock · Lambda · Step Functions · S3</span></dd>
+      </div>
+      <div>
+        <dt>Compliance and audit readiness</dt>
+        <dd>CMMC Level 1 and 2, SOC 2 Type 2, or a customer security review, without a two-year project. Gap assessment, policies, controls, and audit prep. <span class="tools">CMMC · NIST 800-171 and 800-53 · SOC 2 · Vanta · Purview</span></dd>
+      </div>
+      <div>
+        <dt>Zero trust and identity</dt>
+        <dd>Single sign-on, MFA, conditional access, device trust, and secure browser and network controls for staff and contractors. <span class="tools">Okta · Entra ID · FastPass · Zscaler · Island</span></dd>
+      </div>
+      <div>
+        <dt>Endpoint and device management</dt>
+        <dd>Mac and Windows fleets that stay patched, compliant, and provable to an auditor. <span class="tools">Jamf Pro · Intune · Kandji · CrowdStrike · Automox · Addigy</span></dd>
+      </div>
+      <div>
+        <dt>Security leadership</dt>
+        <dd>For any growing company that wants to know where it stands and what to fix first: security architecture, roadmaps, budgets, vendor selection, and post-acquisition integration.</dd>
+      </div>
+    </dl>
   </section>
 
-  <section id="about" class="block" aria-labelledby="about-title">
-    <h2 id="about-title">Who you’ll work with</h2>
-    <p class="statement">With over a decade of IT and cybersecurity experience in a variety of industries, my true passion is making technology easy to use for everyone.</p>
-
-    <div class="groups">
-      <div class="group">
-        <h3>Experience</h3>
-        <ul class="marked">
-          <li>SOC Manager <span>Aerospace defense contractor</span></li>
-          <li>Security Engineer <span>RedCupIT</span></li>
-          <li>Zero-Trust Senior Security Engineer <span>Chainalysis</span></li>
-          <li>Mac Engineering and Executive Support Lead <span>Nature’s Bounty</span></li>
-          <li>Genius <span>Apple</span></li>
-          <li>Geek Squad Manager <span>Best Buy</span></li>
-        </ul>
-      </div>
-      <div class="group">
-        <h3>Certifications and education</h3>
-        <ul class="marked">
-          <li>CISSP <span>current</span></li>
-          <li>CrowdStrike Falcon Administrator</li>
-          <li>Jamf Pro 300</li>
-          <li>Okta Certified Administrator</li>
-          <li>AWS Solutions Architect</li>
-          <li>Bachelor’s degree in History and Philosophy <span>Rutgers University</span></li>
-        </ul>
+  <section id="path" class="band path-band" aria-labelledby="path-title">
+    <img class="path-photo" src="images/hero-freeze.jpg" alt="Alexander holding a one-hand freeze in the middle of a breaking cypher, with the crowd watching" width="2000" height="1334" loading="lazy">
+    <div class="band-head">
+      <h2 id="path-title">How I got here</h2>
+      <p>Over a decade, from the service desk to running security operations.</p>
+      <div class="arrows" data-for="path-track">
+        <button type="button" class="arrow" data-dir="-1" aria-label="Scroll back">‹</button>
+        <button type="button" class="arrow" data-dir="1" aria-label="Scroll forward">›</button>
       </div>
     </div>
-
-    <!-- GitHub projects and more articles: uncomment and fill in when ready.
-    <h3 class="minor">Projects and writing</h3>
-    <ul class="links">
-      <li>
-        <a href="https://github.com/YOUR-USERNAME/YOUR-REPO" target="_blank" rel="noopener">Project name</a>
-        <span class="source">GitHub</span>
-        <p>One sentence on what it does and why it matters.</p>
+    <ol class="track path" id="path-track" tabindex="0" aria-label="Career path, earliest first">
+      <li class="stop">
+        <img src="images/logo-geek-squad.png" alt="Geek Squad" class="mark tall">
+        <h3>Service supervisor</h3>
+        <p>Ran support for 20+ technicians and a $400K monthly budget; cut ticket close time by 40%.</p>
       </li>
-    </ul>
-    -->
+      <li class="stop">
+        <img src="images/logo-apple.png" alt="Apple" class="mark tall">
+        <h3>Tier 4 support engineer</h3>
+        <p>macOS technical lead and mentor to 12+ peers, with 99.8% customer satisfaction.</p>
+      </li>
+      <li class="stop">
+        <img src="images/logo-natures-bounty.png" alt="Nature’s Bounty" class="mark wide">
+        <h3>IT security lead</h3>
+        <p>Built the company’s first secure Jamf MDM program and cut patch failures by 75%.</p>
+      </li>
+      <li class="stop">
+        <img src="images/logo-chainalysis.png" alt="Chainalysis" class="mark wide">
+        <h3>Senior systems engineer</h3>
+        <p>Zero trust for 1,300+ users at 99% compliance; 90% fewer patch failures and $400K a year saved on hardware.</p>
+      </li>
+      <li class="stop">
+        <p class="mark text">RedCupIT</p>
+        <h3>Security engineer</h3>
+        <p>Okta, Zscaler, and CrowdStrike rollouts and government compliance projects for startups.</p>
+      </li>
+      <li class="stop">
+        <p class="mark text">Defense and aerospace</p>
+        <h3>Security operations leadership</h3>
+        <p>A team of three and a $2M budget; CMMC Level 1 in six months, then Level 2.</p>
+      </li>
+      <li class="stop now">
+        <p class="mark text">Kal Technology</p>
+        <h3>Today</h3>
+        <p>Consulting, building agentic AI, and sharing what I learn.</p>
+      </li>
+    </ol>
   </section>
 
-  <footer id="contact">
-    <h2>Let’s talk about what you need</h2>
-    <p>Tell me what you’re trying to secure, certify, or automate. I’ll tell you honestly whether I can help.</p>
-    <p class="actions">
-      <a class="btn" href="mailto:alexjkal@gmail.com?subject=Consultation%20request">Book a consultation</a>
-      <a class="btn ghost" href="https://www.youtube.com/@kaltechnology" target="_blank" rel="noopener">Watch my YouTube vlog</a>
-    </p>
+  <section id="about" class="section about" aria-labelledby="about-title">
+    <div class="about-copy">
+      <h2 id="about-title">Off the clock, I’m in the cypher</h2>
+      <p>I compete in breaking almost every week. Hip-hop taught me to show up prepared, read the room, and adapt in real time, which is most of what good security work asks for too.</p>
+      <p>On the clock, my passion is making technology easy to use for everyone. Over a decade in IT and cybersecurity, across defense, fintech, and enterprise, has taught me that the best protection is the kind your team can actually live with.</p>
+      <dl class="creds">
+        <div><dt>Certifications</dt><dd>CISSP, CrowdStrike Certified Falcon Administrator, AWS Certified Solutions Architect Associate, Okta Certified Administrator, Jamf Pro 300</dd></div>
+        <div><dt>Also certified</dt><dd>Microsoft 365 Endpoint Administrator, CompTIA A+, Apple ACMT and ACiT</dd></div>
+        <div><dt>Education</dt><dd>BA in History and Philosophy, magna cum laude, Rutgers University</dd></div>
+        <div><dt>Languages</dt><dd>English and Korean</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="join" class="join" aria-labelledby="join-title">
+    <div class="ring" aria-hidden="true">
+      <svg viewBox="0 0 300 300">
+        <defs><path id="ring-path" d="M150 150 m-128 0 a128 128 0 1 1 256 0 a128 128 0 1 1 -256 0"/></defs>
+        <g class="ring-spin">
+          <text><textPath href="#ring-path" textLength="796" lengthAdjust="spacing">step into the cypher ✦ SOC ✦ incident response ✦ zero trust ✦ agentic AI ✦ threat intel ✦</textPath></text>
+        </g>
+      </svg>
+      <img src="images/headshot.jpg" alt="" width="700" height="717" loading="lazy">
+    </div>
+    <div class="join-copy">
+      <h2 id="join-title">Step into the cypher with me</h2>
+      <p>Leave your email to book a conversation. You’ll get a link to pick a time, and I’ll let you know when I post new vlogs, write-ups, projects, and threat research.</p>
+      <!-- Kit sign-up form (form 10272341). -->
+      <form class="signup" action="https://app.kit.com/forms/10272341/subscriptions" method="post">
+        <label class="sr" for="email-join">Your email</label>
+        <input id="email-join" type="email" name="email_address" placeholder="you@company.com" autocomplete="email" required>
+        <button type="submit">Book a conversation</button>
+      </form>
+      <p class="fine" data-note>One email to book a time, then occasional updates. Unsubscribe anytime.</p>
+      <p class="done" data-done hidden role="status">You’re in. <a href="https://calendar.app.google/YQpWHLyhK7aQNVN4A" target="_blank" rel="noopener">Pick a time for our conversation</a>, and check your inbox to confirm your subscription.</p>
+
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Find me on <a href="https://www.youtube.com/@kaltechnology" target="_blank" rel="noopener">YouTube</a>, <a href="https://linkedin.com/in/alexkal" target="_blank" rel="noopener">LinkedIn</a>, and GitHub as
+      <a class="kr" href="https://github.com/rkfwlgns" target="_blank" rel="noopener" aria-label="rkfwlgns on GitHub"><span class="latin">rkfwlgns</span><span class="hangul" lang="ko">갈지훈</span></a>.</p>
+    <p class="fine">Hover over that handle. It’s my name, typed on a Korean keyboard.</p>
   </footer>
 
+  <script>
+    // Horizontal tracks: arrow buttons scroll one card at a time.
+    document.querySelectorAll('.arrows').forEach(function (group) {
+      var track = document.getElementById(group.dataset.for);
+      group.querySelectorAll('.arrow').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var card = track.querySelector('li');
+          var step = card ? card.getBoundingClientRect().width + 24 : 320;
+          track.scrollBy({ left: step * Number(btn.dataset.dir), behavior: 'smooth' });
+        });
+      });
+    });
+    // Sign-up: send to Kit in the background, then show the booking link.
+    // If anything fails, the form falls back to a normal submit to Kit.
+    document.querySelectorAll('form.signup').forEach(function (form) {
+      form.addEventListener('submit', function (e) {
+        if (!window.fetch) return;
+        e.preventDefault();
+        var btn = form.querySelector('button');
+        btn.disabled = true; btn.textContent = 'Booking…';
+        fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); })
+          .then(function () {
+            var wrap = form.parentNode;
+            form.hidden = true;
+            var note = wrap.querySelector('[data-note]'); if (note) note.hidden = true;
+            var done = wrap.querySelector('[data-done]'); if (done) { done.hidden = false; done.querySelector('a').focus(); }
+          })
+          .catch(function () { form.submit(); });
+      });
+    });
+    // Latest strip: content.json items plus newest GitHub repos, newest first.
+    (function () {
+      var track = document.getElementById('work-track');
+      var browse = document.getElementById('browse-card');
+      if (!track || !window.fetch) return;
+
+      function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
+      }
+      function safeUrl(u) {
+        try { var x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : '#'; }
+        catch (e) { return '#'; }
+      }
+      function card(it) {
+        var li = el('li', 'item' + (it.stats ? ' feature' : '') + (it.text && it.text.length > 220 ? ' project' : ''));
+        li.appendChild(el('p', 'kind', it.kind || ''));
+        li.appendChild(el('h3', null, it.title || ''));
+        if (it.tags && it.tags.length) {
+          var ul = el('ul', 'verdicts');
+          it.tags.forEach(function (t, i) { ul.appendChild(el('li', ['v-def', 'v-kinda', 'v-not'][i % 3], t)); });
+          li.appendChild(ul);
+        }
+        if (it.stats && it.stats.length) {
+          var dl = el('dl', 'stats');
+          it.stats.forEach(function (s) {
+            var d = el('div'); d.appendChild(el('dt', null, s.value)); d.appendChild(el('dd', null, s.label)); dl.appendChild(d);
+          });
+          li.appendChild(dl);
+        }
+        if (it.text) li.appendChild(el('p', null, it.text));
+        if (it.link) {
+          var a = el('a', 'more', it.link_label || 'Read more');
+          a.href = safeUrl(it.link); a.target = '_blank'; a.rel = 'noopener';
+          li.appendChild(a);
+        }
+        return li;
+      }
+
+      var manual = fetch('content.json', { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.json() : { items: [] }; })
+        .then(function (d) { return d.items || []; })
+        .catch(function () { return []; });
+
+      var repos = fetch('https://api.github.com/users/rkfwlgns/repos?sort=pushed&per_page=10', { headers: { Accept: 'application/vnd.github+json' } })
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (list) {
+          return list
+            .filter(function (r) { return !r.fork && !r.archived && r.name !== 'rkfwlgns.github.io'; })
+            .slice(0, 3)
+            .map(function (r) {
+              return {
+                kind: 'GitHub project' + (r.language ? ', ' + r.language : ''),
+                title: r.name,
+                text: r.description || 'A project I’m building in the open.',
+                link: r.html_url,
+                link_label: 'View on GitHub',
+                date: (r.pushed_at || '').slice(0, 10)
+              };
+            });
+        })
+        .catch(function () { return []; });
+
+      Promise.all([manual, repos]).then(function (res) {
+        var titles = res[0].map(function (it) { return (it.title || '').toLowerCase(); });
+        var fresh = res[1].filter(function (r) { return titles.indexOf(r.title.toLowerCase()) === -1; });
+        var all = res[0].concat(fresh);
+        all.sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
+        all.forEach(function (it) { track.insertBefore(card(it), browse); });
+      });
+    })();
+  </script>
 </body>
 </html>

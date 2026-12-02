@@ -1,0 +1,27 @@
+{
+  "_how_to_use": "Add a new entry to the TOP of the items list, then commit. The site sorts everything (including your newest GitHub repos) by date, newest first. Fields: kind, title, text, link, link_label, date (YYYY-MM-DD). Optional: stats (list of value/label pairs), tags (list of short labels).",
+  "items": [
+    {
+      "kind": "Project in development",
+      "title": "SideEye",
+      "text": "SideEye is an open-source Mac email client that gives every message a side-eye before you open it. It connects to Gmail, Outlook and Microsoft 365, and Yahoo, checks senders and links against reputation feeds and Google Safe Browsing, then has an AI model of your choice (Anthropic, OpenAI, or a local model through Ollama) read the context. Every email gets a plain verdict, so phishing stands out at a glance. Built natively in SwiftUI and MIT licensed.",
+      "tags": ["Definitely sus", "Kinda sus", "Not sus"],
+      "link": "https://github.com/rkfwlgns",
+      "link_label": "Follow along on GitHub",
+      "date": "2026-11-30"
+    },
+    {
+      "kind": "Case study",
+      "title": "CMMC in six months, then a $27M contract",
+      "text": "How an aerospace defense company rolled out the Island enterprise browser to all 260 staff and contractors to protect sensitive data and earn its certification fast.",
+      "stats": [
+        { "value": "6 months", "label": "to CMMC, against a typical two years" },
+        { "value": "$27M", "label": "U.S. Space Force contract won" },
+        { "value": "~$1M", "label": "estimated annual savings" }
+      ],
+      "link": "https://www.island.io/customer-stories/slingshot-aerospace",
+      "link_label": "Read the story on Island",
+      "date": "2026-03-01"
+    }
+  ]
+}
