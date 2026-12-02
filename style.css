@@ -198,10 +198,11 @@ h3 { font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
 /* Path: the freeze opens the section */
 .path-band { padding-top: 0; }
 .path-photo {
-  width: 100%; height: clamp(280px, 62vh, 640px); object-fit: cover; object-position: 50% 38%;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 66%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 66%, transparent 100%);
-  margin-bottom: -5rem;
+  width: 100%; height: auto; aspect-ratio: 3 / 2; max-height: 88vh;
+  object-fit: cover; object-position: 50% 88%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 90%, transparent 100%);
+  margin-bottom: 1.5rem;
 }
 .path-band .band-head { position: relative; }
 
@@ -296,7 +297,7 @@ h3 { font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
   .top nav a:not(.nav-cta) { display: none; }
   .hero { display: block; min-height: 0; }
   .hero-photo { position: relative; width: 100%; height: 56svh; object-position: 50% 35%; }
-  .path-photo { margin-bottom: -3rem; }
+  .path-photo { aspect-ratio: 4 / 3; object-position: 42% 85%; margin-bottom: 1rem; }
   .hero::after { background: linear-gradient(0deg, var(--ink) 0%, rgba(14, 23, 38, 0) 22%), linear-gradient(180deg, rgba(14, 23, 38, 0.7) 0%, rgba(14, 23, 38, 0) 22%); height: 56svh; }
   .hero-copy { padding: 0 var(--pad) 3rem; margin-top: -3rem; }
   .signup { flex-direction: column; }
