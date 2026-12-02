@@ -184,6 +184,11 @@ h3 { font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
 .stop h3 { margin-bottom: 0.35rem; }
 .stop p:not(.mark) { color: #CDD3DD; font-size: 0.98rem; }
 
+/* Architecture numbers */
+.arch-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2.5rem; margin: 0 0 3rem; max-width: 900px; }
+.arch-stats dt { font-weight: 800; font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.05; font-stretch: 125%; font-variation-settings: "wdth" 125; color: var(--floor); }
+.arch-stats dd { color: var(--mist); margin-top: 0.35rem; max-width: 18em; }
+
 /* Path tiles: the past in black and white, today in colour */
 .stop { width: min(72vw, 260px); }
 .tile { width: 100%; aspect-ratio: 4 / 5; border-radius: 16px; margin-bottom: 1rem; }
