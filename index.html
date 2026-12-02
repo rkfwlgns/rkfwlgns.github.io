@@ -19,6 +19,7 @@
       <a href="#work">Latest</a>
       <a href="#services">Services</a>
       <a href="#path">Path</a>
+      <a href="#certifications">Certifications</a>
       <a class="nav-cta" href="#join">Get updates</a>
     </nav>
   </header>
@@ -234,11 +235,10 @@
     </dl>
   </section>
 
-  <section id="path" class="band path-band" aria-labelledby="path-title">
-    <img class="path-photo" src="images/hero-freeze.jpg" alt="Alexander holding a one-hand freeze in the middle of a breaking cypher, with the crowd watching" width="2000" height="1334" loading="lazy">
+  <section id="path" class="band" aria-labelledby="path-title">
     <div class="band-head">
       <h2 id="path-title">How I got here</h2>
-      <p>Over a decade, from the service desk to running security operations.</p>
+      <p>Over a decade, from fixing laptops at the service desk to consulting and running security operations.</p>
       <div class="arrows" data-for="path-track">
         <button type="button" class="arrow" data-dir="-1" aria-label="Scroll back">‹</button>
         <button type="button" class="arrow" data-dir="1" aria-label="Scroll forward">›</button>
@@ -246,55 +246,84 @@
     </div>
     <ol class="track path" id="path-track" tabindex="0" aria-label="Career path, earliest first">
       <li class="stop">
+        <img class="tile photo" src="images/path-geeksquad.jpg" alt="Alexander in his Geek Squad uniform on the sales floor" width="720" height="900" loading="lazy">
         <img src="images/logo-geek-squad.png" alt="Geek Squad" class="mark tall">
         <h3>Service supervisor</h3>
-        <p>Ran support for 20+ technicians and a $400K monthly budget; cut ticket close time by 40%.</p>
+        <p>Where it started: break/fix. Ran support for 20+ technicians and a $400K monthly budget; cut ticket close time by 40%.</p>
       </li>
       <li class="stop">
+        <img class="tile photo" src="images/path-apple.jpg" alt="Alexander in his Apple Genius shirt" width="720" height="900" loading="lazy">
         <img src="images/logo-apple.png" alt="Apple" class="mark tall">
         <h3>Tier 4 support engineer</h3>
         <p>macOS technical lead and mentor to 12+ peers, with 99.8% customer satisfaction.</p>
       </li>
       <li class="stop">
-        <img src="images/logo-natures-bounty.png" alt="Nature’s Bounty" class="mark wide">
+        <div class="tile logo-tile"><img src="images/logo-natures-bounty.png" alt="Nature’s Bounty"></div>
+        <p class="mark text">Consumer health</p>
         <h3>IT security lead</h3>
         <p>Built the company’s first secure Jamf MDM program and cut patch failures by 75%.</p>
       </li>
       <li class="stop">
-        <img src="images/logo-chainalysis.png" alt="Chainalysis" class="mark wide">
+        <div class="tile logo-tile"><img src="images/logo-chainalysis.png" alt="Chainalysis"></div>
+        <p class="mark text">Fintech</p>
         <h3>Senior systems engineer</h3>
         <p>Zero trust for 1,300+ users at 99% compliance; 90% fewer patch failures and $400K a year saved on hardware.</p>
       </li>
       <li class="stop">
+        <img class="tile photo" src="images/path-consultant.jpg" alt="Black and white portrait of Alexander smiling" width="720" height="900" loading="lazy">
         <p class="mark text">RedCupIT</p>
-        <h3>Security engineer</h3>
-        <p>Okta, Zscaler, and CrowdStrike rollouts and government compliance projects for startups.</p>
+        <h3>Security engineer and consultant</h3>
+        <p>Okta, Zscaler, and CrowdStrike rollouts and government compliance projects for startup clients.</p>
       </li>
       <li class="stop">
+        <div class="tile text-tile"><span>CMMC</span><span>Level 2</span></div>
         <p class="mark text">Defense and aerospace</p>
         <h3>Security operations leadership</h3>
         <p>A team of three and a $2M budget; CMMC Level 1 in six months, then Level 2.</p>
       </li>
       <li class="stop now">
-        <p class="mark text">Kal Technology</p>
-        <h3>Today</h3>
-        <p>Consulting, building agentic AI, and sharing what I learn.</p>
+        <img class="tile photo" src="images/path-today.jpg" alt="Alexander smiling on a rooftop at night with the Brooklyn Bridge and the Manhattan skyline behind him" width="720" height="900" loading="lazy">
+        <p class="mark text">Today</p>
+        <h3>Consulting and building</h3>
+        <p>Helping teams get secure, building agentic AI, and sharing what I learn.</p>
       </li>
     </ol>
   </section>
 
-  <section id="about" class="section about" aria-labelledby="about-title">
-    <div class="about-copy">
-      <h2 id="about-title">Off the clock, I’m in the cypher</h2>
-      <p>I compete in breaking almost every week. Hip-hop taught me to show up prepared, read the room, and adapt in real time, which is most of what good security work asks for too.</p>
-      <p>On the clock, my passion is making technology easy to use for everyone. Over a decade in IT and cybersecurity, across defense, fintech, and enterprise, has taught me that the best protection is the kind your team can actually live with.</p>
-      <dl class="creds">
-        <div><dt>Certifications</dt><dd>CISSP, CrowdStrike Certified Falcon Administrator, AWS Certified Solutions Architect Associate, Okta Certified Administrator, Jamf Pro 300</dd></div>
-        <div><dt>Also certified</dt><dd>Microsoft 365 Endpoint Administrator, CompTIA A+, Apple ACMT and ACiT</dd></div>
-        <div><dt>Education</dt><dd>BA in History and Philosophy, magna cum laude, Rutgers University</dd></div>
-        <div><dt>Languages</dt><dd>English and Korean</dd></div>
-      </dl>
+  <section id="certifications" class="section certs-section" aria-labelledby="certs-title">
+    <h2 id="certs-title">Certified across the stack</h2>
+    <p class="sub certs-lead">My certifications map to how I work. CISSP gives me the program-level view of risk, governance, and architecture, so I can tell you what to fix first and why. The platform certifications prove I can do the hands-on work in the tools your team already runs, from identity and endpoints to the cloud. And the foundation is break/fix: CompTIA A+ and Apple’s technician certifications are where I learned to troubleshoot anything put in front of me.</p>
+    <div class="cert-groups">
+      <div class="cert-group lead-cert">
+        <h3>Security leadership</h3>
+        <ul>
+          <li><strong>CISSP</strong><span>ISC2 · Risk, governance, architecture, and operations</span></li>
+        </ul>
+      </div>
+      <div class="cert-group">
+        <h3>Cloud and identity</h3>
+        <ul>
+          <li><strong>AWS Certified Solutions Architect, Associate</strong><span>Amazon Web Services</span></li>
+          <li><strong>Okta Certified Administrator</strong><span>Okta</span></li>
+        </ul>
+      </div>
+      <div class="cert-group">
+        <h3>Endpoint and detection</h3>
+        <ul>
+          <li><strong>CrowdStrike Certified Falcon Administrator</strong><span>CrowdStrike</span></li>
+          <li><strong>Jamf Certified Admin (Jamf Pro 300)</strong><span>Jamf</span></li>
+          <li><strong>Microsoft 365 Endpoint Administrator</strong><span>Microsoft</span></li>
+        </ul>
+      </div>
+      <div class="cert-group">
+        <h3>Foundations</h3>
+        <ul>
+          <li><strong>CompTIA A+</strong><span>CompTIA</span></li>
+          <li><strong>Apple Certified Mac and iOS Technician</strong><span>Apple · ACMT and ACiT</span></li>
+        </ul>
+      </div>
     </div>
+    <p class="edu">BA in History and Philosophy, magna cum laude, Rutgers University</p>
   </section>
 
   <section id="join" class="join" aria-labelledby="join-title">
