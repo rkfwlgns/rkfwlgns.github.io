@@ -178,6 +178,17 @@ h3 { font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
   background: var(--ink); border: 3px solid var(--floor);
 }
 .stop.now::after { background: var(--floor); box-shadow: 0 0 0 6px rgba(227, 162, 95, 0.2); }
+/* The current role and the side consulting run in parallel: a dashed link instead of a solid one */
+.stop.current::before { background: repeating-linear-gradient(90deg, rgba(227, 162, 95, 0.7) 0 6px, transparent 6px 12px); }
+.stop.side::after { background: var(--ink); border-color: var(--floor); box-shadow: 0 0 0 6px rgba(227, 162, 95, 0.2); }
+.tag {
+  display: table; margin: 0.3rem 0 -0.2rem;
+  font-size: 0.72rem; font-weight: 700; line-height: 1; letter-spacing: 0.02em;
+  font-stretch: 100%; font-variation-settings: "wdth" 100;
+  padding: 0.3rem 0.55rem; border-radius: 999px;
+  color: var(--ink); background: var(--floor);
+}
+.side-tag { color: var(--floor); background: transparent; box-shadow: inset 0 0 0 1.5px var(--floor); }
 .mark { height: 30px; width: auto; margin-bottom: 1rem; opacity: 0.8; object-fit: contain; object-position: left center; }
 .mark.wide { height: 22px; margin: 4px 0 calc(1rem + 4px); }
 .mark.text { height: auto; font-weight: 700; font-stretch: 125%; font-variation-settings: "wdth" 125; color: var(--mist); line-height: 30px; opacity: 1; }
@@ -195,6 +206,7 @@ h3 { font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
 .tile.photo { height: auto; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter 0.4s; }
 .stop:hover .tile.photo, .stop:focus-within .tile.photo { filter: none; }
 .stop.now .tile.photo { filter: none; box-shadow: 0 0 0 2px var(--floor); }
+.stop.current .tile { box-shadow: 0 0 0 2px var(--floor); }
 .logo-tile, .text-tile { display: grid; place-items: center; background: var(--navy); }
 .logo-tile img { width: 62%; height: auto; opacity: 0.85; }
 .text-tile { align-content: center; gap: 0.1rem; }
