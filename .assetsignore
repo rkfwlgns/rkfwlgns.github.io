@@ -1,0 +1,7 @@
+# Files in the repo that should not be published on the site
+.git
+.github
+README.md
+CNAME
+wrangler.jsonc
+.assetsignore

@@ -1,0 +1,9 @@
+// Cloudflare Workers static-assets config for alexjkal.com.
+// Plain HTML site: no build step, files served from the repo root.
+{
+  "name": "alexjkal-site",
+  "compatibility_date": "2026-12-04",
+  "assets": {
+    "directory": "."
+  }
+}
