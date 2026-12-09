@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Sans+KR:wght@700&text=%EA%B0%88%EC%A7%80%ED%9B%88&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261204140128">
+  <link rel="stylesheet" href="style.css?v=20261208233000">
 </head>
 <body>
 
@@ -36,7 +36,7 @@
         <button type="submit">Start the conversation</button>
       </form>
       <p class="fine" data-note>Next, a few quick questions about your project. Then occasional updates. Unsubscribe anytime.</p>
-      <p class="done" data-done hidden role="status">You’re in. <a href="https://docs.google.com/forms/d/e/1FAIpQLSctsVC958Q6EAeQibi2yQwweTVZ3UpeVXISfOYvG3E_jfYlqg/viewform" target="_blank" rel="noopener">Let’s chat soon</a>. Tell me about your project, and check your inbox to confirm your subscription.</p>
+      <p class="done" data-done hidden role="status">You’re in. <a href="start.html" data-start>Let’s chat soon</a>. Tell me about your project, and check your inbox to confirm your subscription.</p>
 
       <ul class="certs" aria-label="Certifications">
         <li>CISSP</li><li>CrowdStrike Falcon Administrator</li><li>Jamf Pro 300</li><li>Okta Certified Administrator</li><li>AWS Solutions Architect Associate</li>
@@ -346,7 +346,7 @@
         <button type="submit">Start the conversation</button>
       </form>
       <p class="fine" data-note>Next, a few quick questions about your project. Then occasional updates. Unsubscribe anytime.</p>
-      <p class="done" data-done hidden role="status">You’re in. <a href="https://docs.google.com/forms/d/e/1FAIpQLSctsVC958Q6EAeQibi2yQwweTVZ3UpeVXISfOYvG3E_jfYlqg/viewform" target="_blank" rel="noopener">Let’s chat soon</a>. Tell me about your project, and check your inbox to confirm your subscription.</p>
+      <p class="done" data-done hidden role="status">You’re in. <a href="start.html" data-start>Let’s chat soon</a>. Tell me about your project, and check your inbox to confirm your subscription.</p>
 
     </div>
   </section>
@@ -376,14 +376,20 @@
         if (!window.fetch) return;
         e.preventDefault();
         var btn = form.querySelector('button');
-        btn.disabled = true; btn.textContent = 'Booking…';
+        btn.disabled = true; btn.textContent = 'Sending…';
         fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
           .then(function (r) { if (!r.ok) throw new Error(r.status); })
           .then(function () {
             var wrap = form.parentNode;
             form.hidden = true;
             var note = wrap.querySelector('[data-note]'); if (note) note.hidden = true;
-            var done = wrap.querySelector('[data-done]'); if (done) { done.hidden = false; done.querySelector('a').focus(); }
+            var done = wrap.querySelector('[data-done]');
+            if (done) {
+              var link = done.querySelector('[data-start]');
+              var email = form.querySelector('input[type=email]').value;
+              if (link && email) link.href = 'start.html?email=' + encodeURIComponent(email);
+              done.hidden = false; link.focus();
+            }
           })
           .catch(function () { form.submit(); });
       });
