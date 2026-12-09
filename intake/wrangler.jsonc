@@ -1,0 +1,13 @@
+// Cloudflare Worker that handles the project form on alexjkal.com/start.html.
+// Deploy from this folder. Secrets (RESEND_API_KEY, NOTIFY_TO) are set in the
+// Cloudflare dashboard or with `wrangler secret put`, never committed.
+{
+  "name": "alexjkal-intake",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-04",
+  "routes": [{ "pattern": "intake.alexjkal.com", "custom_domain": true }],
+  "vars": {
+    "FROM": "Alexander Kal <hello@alexjkal.com>",
+    "REPLY_TO": "hello@alexjkal.com"
+  }
+}
