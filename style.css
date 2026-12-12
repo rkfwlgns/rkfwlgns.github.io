@@ -254,6 +254,18 @@ h3 { font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
 .kr .hangul { font-family: 'Noto Sans KR', var(--font); opacity: 0; transform: translateY(0.4em); color: var(--love); }
 .kr:hover .latin, .kr:focus-visible .latin { opacity: 0; transform: translateY(-0.4em); }
 .kr:hover .hangul, .kr:focus-visible .hangul { opacity: 1; transform: none; }
+.hint-touch, .hint-still { display: none; }
+
+/* Touch screens: no hover, so photos colour as they scroll in and the handle flips on its own */
+@media (hover: none) {
+  .tile.photo.in-view { filter: none; }
+  .hint-hover { display: none; }
+  .hint-touch { display: inline; }
+  .kr .latin { animation: flip-out 6s ease-in-out 2s infinite; }
+  .kr .hangul { animation: flip-in 6s ease-in-out 2s infinite; }
+}
+@keyframes flip-out { 0%, 40%, 100% { opacity: 1; transform: none; } 50%, 90% { opacity: 0; transform: translateY(-0.4em); } }
+@keyframes flip-in { 0%, 40%, 100% { opacity: 0; transform: translateY(0.4em); } 50%, 90% { opacity: 1; transform: none; } }
 
 /* Architecture diagram */
 #architecture .sub { margin-bottom: 2rem; }
@@ -354,4 +366,10 @@ h3 { font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
   .ring-spin, .flow .pulse { animation: none; }
   .flow .pulse { display: none; }
   .kr > span { transition: none; }
+}
+@media (hover: none) and (prefers-reduced-motion: reduce) {
+  .kr > span { animation: none; }
+  .hint-touch { display: none; }
+  .hint-still { display: inline; }
+  .hint-still [lang] { font-family: 'Noto Sans KR', var(--font); }
 }

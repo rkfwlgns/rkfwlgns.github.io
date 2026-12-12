@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Sans+KR:wght@700&text=%EA%B0%88%EC%A7%80%ED%9B%88&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202612120715">
+  <link rel="stylesheet" href="style.css?v=202612120730">
 </head>
 <body>
 
@@ -361,7 +361,7 @@
   <footer class="foot">
     <p>Find me on <a href="https://www.youtube.com/@kaltechnology" target="_blank" rel="noopener">YouTube</a>, <a href="linkedin.html">LinkedIn</a>, and GitHub as
       <a class="kr" href="https://github.com/rkfwlgns" target="_blank" rel="noopener" aria-label="rkfwlgns on GitHub"><span class="latin">rkfwlgns</span><span class="hangul" lang="ko">갈지훈</span></a>.</p>
-    <p class="fine">Hover over that handle. It’s my name, typed on a Korean keyboard.</p>
+    <p class="fine"><span class="hint-hover">Hover over that handle.</span><span class="hint-touch">Watch that handle.</span><span class="hint-still">That handle reads <span lang="ko">갈지훈</span>.</span> It’s my name, typed on a Korean keyboard.</p>
   </footer>
 
   <script>
@@ -396,6 +396,13 @@
       new MutationObserver(sync).observe(track, { childList: true });
       sync();
     });
+    // Phones can't hover: colour each career photo once it is mostly on screen.
+    if ('IntersectionObserver' in window && matchMedia('(hover: none)').matches) {
+      var seen = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { e.target.classList.toggle('in-view', e.intersectionRatio >= 0.6); });
+      }, { threshold: [0, 0.6] });
+      document.querySelectorAll('.stop .tile.photo').forEach(function (img) { seen.observe(img); });
+    }
     // Sign-up: send to Kit in the background, then show the booking link.
     // If anything fails, the form falls back to a normal submit to Kit.
     document.querySelectorAll('form.signup').forEach(function (form) {
