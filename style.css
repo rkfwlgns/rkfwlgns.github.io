@@ -50,6 +50,8 @@ h3 { font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
 .top nav a { color: var(--chalk); text-decoration: none; font-weight: 500; opacity: 0.85; }
 .top nav a:hover { opacity: 1; }
 .top .nav-cta { padding: 0.45rem 1rem; border: 1.5px solid var(--floor); border-radius: 999px; color: var(--floor); opacity: 1; }
+.top .nav-pill { padding: 0.45rem 1rem; border: 1.5px solid rgba(241, 237, 230, 0.4); border-radius: 999px; }
+.top .nav-pill:hover { border-color: var(--chalk); }
 
 /* Hero: the cypher photo carries the page */
 .hero { position: relative; min-height: min(100svh, 980px); display: flex; align-items: flex-end; overflow: hidden; }
@@ -325,7 +327,10 @@ h3 { font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
 }
 
 @media (max-width: 720px) {
-  .top nav a:not(.nav-cta) { display: none; }
+  .top nav a:not(.nav-cta):not(.nav-pill) { display: none; }
+  .top nav { gap: 0.5rem; }
+  .top .nav-cta, .top .nav-pill { padding: 0.4rem 0.85rem; font-size: 0.95rem; white-space: nowrap; }
+  .wordmark { white-space: nowrap; }
   .hero { display: block; min-height: 0; }
   .hero-photo { position: relative; width: 100%; height: 56svh; object-position: 50% 35%; }
   .hero::after { background: linear-gradient(0deg, var(--ink) 0%, rgba(14, 23, 38, 0) 22%), linear-gradient(180deg, rgba(14, 23, 38, 0.7) 0%, rgba(14, 23, 38, 0) 22%); height: 56svh; }
@@ -358,6 +363,12 @@ h3 { font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
     display: flex; align-items: center; justify-content: center;
   }
   .flow-list strong { color: var(--chalk); }
+}
+
+@media (max-width: 370px) {
+  .top { gap: 0.5rem; }
+  .wordmark { font-size: 0.92rem; }
+  .top .nav-cta, .top .nav-pill { padding: 0.35rem 0.65rem; font-size: 0.85rem; }
 }
 
 
