@@ -28,6 +28,8 @@ a { color: var(--glacier); text-underline-offset: 0.2em; }
 a:hover { color: var(--chalk); }
 :focus-visible { outline: 3px solid var(--floor); outline-offset: 3px; border-radius: 4px; }
 [hidden] { display: none !important; }
+.skip { position: absolute; z-index: 10; left: var(--pad); top: 0.75rem; transform: translateY(-200%); padding: 0.5rem 1rem; border-radius: 999px; background: var(--floor); color: var(--ink); font-weight: 700; text-decoration: none; }
+.skip:focus { transform: none; color: var(--ink); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 h1, h2, h3 { font-stretch: 125%; font-variation-settings: "wdth" 125; letter-spacing: -0.01em; }
@@ -112,7 +114,8 @@ h3 { font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
   font: inherit; font-size: 1.5rem; line-height: 1; color: var(--chalk);
   background: transparent; border: 1.5px solid rgba(241, 237, 230, 0.3);
 }
-.arrow:hover { border-color: var(--floor); color: var(--floor); }
+.arrow:hover:not(:disabled) { border-color: var(--floor); color: var(--floor); }
+.arrow:disabled { opacity: 0.3; cursor: default; }
 
 .track {
   list-style: none;
@@ -255,7 +258,7 @@ h3 { font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
 /* Architecture diagram */
 #architecture .sub { margin-bottom: 2rem; }
 .flow { width: 100%; height: auto; display: block; overflow: visible; }
-.flow text { font-family: var(--body); }
+.flow text { font-family: var(--font); }
 .flow .phase { fill: var(--mist); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; opacity: 0.7; }
 .flow .aws { fill: rgba(143, 182, 220, 0.04); stroke: rgba(143, 182, 220, 0.35); stroke-width: 1.2; stroke-dasharray: 6 6; }
 .flow .aws-t { fill: #8FB6DC; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; }
@@ -276,7 +279,7 @@ h3 { font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
 .flow .ic.ext .ic-bg { fill: rgba(143, 182, 220, 0.18); }
 .flow .ic.ext .ic-g { stroke: #8FB6DC; }
 .flow .num { fill: var(--mist); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; opacity: 0.75; }
-.flow .ttl { fill: var(--chalk); font-family: var(--display); font-size: 17px; font-weight: 600; }
+.flow .ttl { fill: var(--chalk); font-family: var(--font); font-size: 17px; font-weight: 600; }
 .flow .ttl.sm { font-size: 15px; }
 .flow .sub { fill: var(--mist); font-size: 12.5px; }
 .flow .lbl { font-size: 12.5px; font-weight: 500; }
