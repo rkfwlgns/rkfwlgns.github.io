@@ -11,6 +11,7 @@
 const ALLOWED_ORIGINS = ['https://alexjkal.com', 'https://www.alexjkal.com'];
 const LOOKING = {
   project: 'Help with a security project or engagement',
+  brand: 'A brand partnership, sponsorship, or media request',
   advice: 'Career advice, mentoring, or a quick question',
   other: 'Something else',
 };
@@ -57,6 +58,11 @@ export default {
       decision: text(data.decision, 30),
       question: text(data.question, 3000),
       details: text(data.details, 3000),
+      brand: text(data.brand, 120),
+      partnership: Array.isArray(data.partnership) ? data.partnership.map((n) => text(n, 60)).filter(Boolean).slice(0, 8) : [],
+      pitch: text(data.pitch, 3000),
+      brandTimeline: text(data.brand_timeline, 30),
+      brandBudget: text(data.brand_budget, 30),
     };
 
     if (!lead.name || !lead.link || !lead.looking) return reply(400, { error: 'Missing required fields.' });
@@ -74,7 +80,7 @@ export default {
       from: env.FROM,
       to: [env.NOTIFY_TO],
       reply_to: lead.email,
-      subject: `New ${lead.looking === 'project' ? 'project' : lead.looking} inquiry: ${lead.name}${lead.size ? ` (${lead.size})` : ''}`,
+      subject: `New ${lead.looking} inquiry: ${lead.name}${lead.brand ? ` (${lead.brand})` : lead.size ? ` (${lead.size})` : ''}`,
       html: leadEmail(lead),
     });
     if (!notify.ok) {
@@ -116,12 +122,17 @@ function leadEmail(l) {
     ['Timeline', l.timeline],
     ['Budget', l.budget],
     ['Decision maker', l.decision],
+    ['Brand', l.brand],
+    ['Partnership', l.partnership.join(', ')],
+    ['Timeline', l.brandTimeline],
+    ['Budget', l.brandBudget],
   ].filter(([, v]) => v);
   const table = rows
     .map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;color:#5B6576;vertical-align:top">${k}</td><td style="padding:4px 0">${esc(v)}</td></tr>`)
     .join('');
   const long = [
     ['What’s driving this now', l.why],
+    ['The pitch', l.pitch],
     ['Question', l.question],
     ['Details', l.details],
   ]
@@ -138,6 +149,8 @@ function confirmEmail(l) {
   const body =
     l.looking === 'advice'
       ? `<p>Thanks for reaching out. I don’t take one-off advice calls, but I share most of what I know for free on <a href="${YOUTUBE}" style="color:#B86E24">my YouTube channel</a>. If your note needs a reply, I’ll get back to you.</p>`
+      : l.looking === 'brand'
+      ? `<p>Thanks for thinking of me. I only partner with brands I’d stand behind, and I read every request. If it’s a fit, you’ll hear from me within 2 business days.</p>`
       : `<p>Thanks for telling me about your project. I read every one, and if it’s a fit, you’ll hear from me within 2 business days to set up a time to talk.</p>`;
   return wrap(
     `<p>${hi}</p>${body}<p>Alexander Kal<br><a href="https://alexjkal.com" style="color:#B86E24">alexjkal.com</a></p>`
