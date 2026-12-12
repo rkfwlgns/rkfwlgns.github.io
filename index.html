@@ -10,9 +10,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Sans+KR:wght@700&text=%EA%B0%88%EC%A7%80%ED%9B%88&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261208233000">
+  <link rel="stylesheet" href="style.css?v=202612120715">
 </head>
 <body>
+
+  <a class="skip" href="#main">Skip to content</a>
 
   <header class="top">
     <a class="wordmark" href="#">Alexander Kal</a>
@@ -24,6 +26,8 @@
       <a class="nav-cta" href="#join">Get updates</a>
     </nav>
   </header>
+
+  <main id="main">
 
   <section class="hero" aria-labelledby="hero-title">
     <img class="hero-photo" src="images/hero-point.webp" alt="Alexander smiling and pointing during a breaking battle, with the crowd watching" width="2200" height="1467" fetchpriority="high">
@@ -283,7 +287,7 @@
         <p>An 8-person CMMC team, a $400K budget, and about six months to Level 1, then Level 2. I designed the architecture and now run its security operations.</p>
       </li>
       <li class="stop now side">
-        <img class="tile photo" src="images/path-today.webp" alt="Alexander smiling on a rooftop at night with the Brooklyn Bridge and the Manhattan skyline behind him" width="720" height="900" loading="lazy">
+        <img class="tile photo" src="images/path-kal-technology.webp" alt="Portrait of Alexander smiling, in clear glasses and a navy blazer" width="720" height="900" loading="lazy">
         <p class="mark text">Kal Technology <span class="tag side-tag">On the side</span></p>
         <h3>Consulting and building</h3>
         <p>Alongside my full-time role: helping teams get secure, building agentic AI, and sharing what I learn.</p>
@@ -352,6 +356,8 @@
     </div>
   </section>
 
+  </main>
+
   <footer class="foot">
     <p>Find me on <a href="https://www.youtube.com/@kaltechnology" target="_blank" rel="noopener">YouTube</a>, <a href="linkedin.html">LinkedIn</a>, and GitHub as
       <a class="kr" href="https://github.com/rkfwlgns" target="_blank" rel="noopener" aria-label="rkfwlgns on GitHub"><span class="latin">rkfwlgns</span><span class="hangul" lang="ko">갈지훈</span></a>.</p>
@@ -359,16 +365,36 @@
   </footer>
 
   <script>
-    // Horizontal tracks: arrow buttons scroll one card at a time.
+    // Horizontal tracks: arrow buttons move one card at a time and dim at either end.
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.querySelectorAll('.arrows').forEach(function (group) {
       var track = document.getElementById(group.dataset.for);
-      group.querySelectorAll('.arrow').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var card = track.querySelector('li');
-          var step = card ? card.getBoundingClientRect().width + 24 : 320;
-          track.scrollBy({ left: step * Number(btn.dataset.dir), behavior: 'smooth' });
+      var back = group.querySelector('[data-dir="-1"]');
+      var fwd = group.querySelector('[data-dir="1"]');
+      function sync() {
+        var max = track.scrollWidth - track.clientWidth - 2;
+        back.disabled = track.scrollLeft <= 2;
+        fwd.disabled = track.scrollLeft >= max;
+      }
+      function go(dir) {
+        var cards = track.querySelectorAll(':scope > li');
+        if (!cards.length) return;
+        var origin = cards[0].getBoundingClientRect().left + track.scrollLeft;
+        var now = track.scrollLeft, target = null;
+        cards.forEach(function (c) {
+          var x = c.getBoundingClientRect().left + track.scrollLeft - origin;
+          if (dir > 0 && target === null && x > now + 4) target = x;
+          if (dir < 0 && x < now - 4) target = x;
         });
-      });
+        if (target === null) target = dir > 0 ? track.scrollWidth : 0;
+        track.scrollTo({ left: target, behavior: calm ? 'auto' : 'smooth' });
+      }
+      back.addEventListener('click', function () { go(-1); });
+      fwd.addEventListener('click', function () { go(1); });
+      track.addEventListener('scroll', sync, { passive: true });
+      window.addEventListener('resize', sync);
+      new MutationObserver(sync).observe(track, { childList: true });
+      sync();
     });
     // Sign-up: send to Kit in the background, then show the booking link.
     // If anything fails, the form falls back to a normal submit to Kit.
