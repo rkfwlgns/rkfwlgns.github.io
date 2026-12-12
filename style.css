@@ -384,3 +384,14 @@ h3 { font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
   .hint-still { display: inline; }
   .hint-still [lang] { font-family: 'Noto Sans KR', var(--font); }
 }
+
+/* Partner with me (media kit) */
+.offers { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 2rem; }
+.offers li { padding: 1.4rem 1.5rem; border-radius: 18px; background: rgba(241, 237, 230, 0.05); border: 1px solid var(--line); }
+.offers h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 0.4rem; }
+.offers p { color: var(--mist); font-size: 0.97rem; }
+.partner-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.partner-foot p { color: var(--mist); }
+.partner-cta { display: inline-block; font-weight: 700; color: var(--ink); background: var(--floor); border-radius: 999px; padding: 0.85rem 1.5rem; text-decoration: none; transition: background 0.15s; }
+.partner-cta:hover { background: #F0B979; color: var(--ink); }
+@media (max-width: 640px) { .offers { grid-template-columns: 1fr; } }
