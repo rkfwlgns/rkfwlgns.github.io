@@ -326,7 +326,16 @@ h3 { font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
   .join { grid-template-columns: 1fr; justify-items: start; gap: 2.5rem; }
 }
 
+@media (max-width: 1000px) {
+  .top nav a:not(.nav-cta):not(.nav-pill) { display: none; }
+}
+
+@media (max-width: 480px) {
+  .top .nav-li { display: none; }
+}
+
 @media (max-width: 720px) {
+  .top .long { display: none; }
   .top nav a:not(.nav-cta):not(.nav-pill) { display: none; }
   .top nav { gap: 0.5rem; }
   .top .nav-cta, .top .nav-pill { padding: 0.4rem 0.85rem; font-size: 0.95rem; white-space: nowrap; }
