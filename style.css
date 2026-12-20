@@ -334,6 +334,10 @@ h3 { font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
   .top .nav-li { display: none; }
 }
 
+@media (max-width: 520px) {
+  .top .nav-x { display: none; }
+}
+
 @media (max-width: 720px) {
   .top .long { display: none; }
   .top nav a:not(.nav-cta):not(.nav-pill) { display: none; }
