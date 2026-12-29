@@ -42,7 +42,7 @@
   object-fit: cover; object-position: 50% 20%;
   box-shadow: 0 0 0 2px rgba(227, 162, 95, 0.55);
 }
-.post-list { padding-left: 1.2rem; color: #D9DCE2; display: grid; gap: 0.55rem; }
+.post-list { padding-left: 1.2rem; color: #D9DCE2; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.55rem; }
 .post-dict { display: grid; gap: 0.85rem; }
 .post-dict dt { font-weight: 700; color: var(--chalk); }
 .post-dict dd { color: #D9DCE2; }
@@ -133,7 +133,7 @@
   background: rgba(14, 23, 38, 0.88); color: var(--chalk);
   font-weight: 700; box-shadow: 0 0 0 2px rgba(227, 162, 95, 0.7);
 }
-.post-body { display: grid; gap: 1rem; }
+.post-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; overflow-wrap: anywhere; }
 .post-body h2 { font-size: 1.35rem; margin-top: 0.6rem; }
 .post-body p { color: #D9DCE2; }
 .post-video { margin: 2rem 0; }
