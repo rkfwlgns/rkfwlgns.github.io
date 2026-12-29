@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Sans+KR:wght@700&text=%EA%B0%88%EC%A7%80%ED%9B%88&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202612290205">
+  <link rel="stylesheet" href="style.css?v=202612290215">
   <!-- Facts for search engines. Keep in step with the page text, including the price. -->
   <script type="application/ld+json">
 {
@@ -121,15 +121,6 @@
       <a class="nav-pill nav-li" href="https://www.linkedin.com/in/alex-kal-766004454" target="_blank" rel="noopener">LinkedIn</a>
       <a class="nav-pill nav-li" href="https://x.com/alex_jihoon" target="_blank" rel="noopener">Follow on X</a>
       <a class="nav-cta" href="start.html?type=project">Work with me</a>
-    </nav>
-    <!-- Phones and tablets: the section links get their own row. Keep in step with the list above. -->
-    <nav class="jump" aria-label="Jump to a section">
-      <a href="#services">Services</a>
-      <a href="#work">Videos</a>
-      <a href="blog/">Content</a>
-      <a href="#projects">Projects</a>
-      <a href="#architecture">Case study</a>
-      <a href="#path">Experience</a>
     </nav>
   </header>
 
@@ -572,6 +563,7 @@
       window.addEventListener('scroll', function () { if (moving && Math.abs(window.scrollY - goal) < 2) stop(); }, { passive: true });
       window.addEventListener('wheel', function (e) {
         if (!on.matches || e.ctrlKey || e.shiftKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        if (e.target.closest && e.target.closest('.menu-panel')) return;
         var view = window.innerHeight, y = window.scrollY;
         var delta = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? view : 1);
         var size = Math.abs(delta);
@@ -820,5 +812,6 @@
     })();
   </script>
   <script src="to-top.js?v=202612290205"></script>
+  <script src="menu.js?v=202612290215"></script>
 </body>
 </html>
