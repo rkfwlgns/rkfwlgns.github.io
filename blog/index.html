@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content library | Alex Kal</title>
+  <meta name="description" content="Explore posts that contain resources, videos, blog posts, and more from Alex Kal." />
+  <meta name="theme-color" content="#0E1726" />
+  <link rel="canonical" href="https://alexjkal.com/blog/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=202612290135">
+  <link rel="stylesheet" href="blog.css?v=202612282210">
+</head>
+<body class="blog-body">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top blog-top">
+    <a class="wordmark" href="../index.html">Alexander Kal</a>
+    <nav aria-label="Sections">
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#work">Videos</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#architecture">Case study</a>
+      <a href="../index.html#path">Experience</a>
+      <a class="nav-pill nav-keep" href="./" aria-current="page">Content<span class="long"> library</span></a>
+      <a class="nav-pill" href="../start.html?type=brand">Brand<span class="long"> inquiries</span></a>
+      <a class="nav-pill nav-li" href="https://www.linkedin.com/in/alex-kal-766004454" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="nav-pill nav-li" href="https://x.com/alex_jihoon" target="_blank" rel="noopener">Follow on X</a>
+      <a class="nav-cta" href="../start.html?type=project">Work with me</a>
+    </nav>
+  </header>
+
+  <main id="main" class="blog-main">
+    <header class="blog-hero">
+      <h1>The Full Stack of Content</h1>
+      <p class="blog-lead">Explore posts that contain resources, videos, blog posts, and more</p>
+      <img class="blog-profile" src="../images/channels4_profile.jpg" alt="Alex Kal" width="88" height="88">
+      <p class="blog-byline">Alex Kal</p>
+      <ul class="blog-social">
+        <li><a href="https://www.youtube.com/@kaltechnology" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="https://www.linkedin.com/in/alex-kal-766004454" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </header>
+
+    <section class="filters" aria-labelledby="filter-heading">
+      <h2 id="filter-heading" class="sr">Filter posts</h2>
+      <div class="filter-modes" role="tablist" aria-label="Filter type">
+        <button type="button" class="mode-tab" role="tab" id="tab-series" aria-controls="panel-series" aria-selected="true">Filter by series</button>
+        <button type="button" class="mode-tab" role="tab" id="tab-topics" aria-controls="panel-topics" aria-selected="false">Filter by topics</button>
+      </div>
+
+      <div id="panel-series" role="tabpanel" aria-labelledby="tab-series">
+        <div class="chip-row" id="series-chips" aria-label="Series"></div>
+      </div>
+      <div id="panel-topics" role="tabpanel" aria-labelledby="tab-topics" hidden>
+        <div class="chip-row" id="topic-chips" aria-label="Topics"></div>
+      </div>
+    </section>
+
+    <div id="blog-status" class="fine" hidden></div>
+    <div id="blog-view"></div>
+  </main>
+
+  <footer class="foot">
+    <p>Find me on <a href="https://www.youtube.com/@kaltechnology" target="_blank" rel="noopener">YouTube</a> and <a href="https://www.linkedin.com/in/alex-kal-766004454" target="_blank" rel="noopener">LinkedIn</a>.</p>
+    <p class="fine"><a href="../index.html">Back to the site</a></p>
+  </footer>
+
+  <script src="posts-data.js?v=202612282210"></script>
+  <script src="blog.js?v=202612282210"></script>
+</body>
+</html>

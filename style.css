@@ -54,6 +54,7 @@ h3 { font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
 .top nav .nav-cta:hover { background: #F0B979; }
 .top .nav-pill { padding: 0.45rem 1rem; border: 1.5px solid rgba(241, 237, 230, 0.4); border-radius: 999px; }
 .top .nav-pill:hover { border-color: var(--chalk); }
+.top .nav-pill[aria-current="page"] { border-color: var(--floor); color: var(--floor); opacity: 1; }
 
 /* Hero: the cypher photo carries the page */
 .hero { position: relative; min-height: min(100svh, 980px); display: flex; align-items: flex-end; overflow: hidden; }
@@ -366,19 +367,23 @@ button.thumb:hover::before { background: #F0B979; }
 }
 
 /* The header drops the social links first; they are also under Follow along and in the footer. */
-@media (max-width: 1340px) {
+@media (max-width: 1520px) {
+  .top nav { gap: 1.1rem; }
+}
+@media (max-width: 1430px) {
   .top .nav-li { display: none; }
 }
 
-@media (max-width: 1000px) {
-  .top nav a:not(.nav-cta):not(.nav-pill) { display: none; }
+@media (max-width: 1170px) {
+  .top nav a:not(.nav-cta):not(.nav-pill):not(.nav-keep) { display: none; }
 }
 
 @media (max-width: 720px) {
+  .top { flex-wrap: wrap; row-gap: 0.55rem; }
   .top .long { display: none; }
-  .top nav a:not(.nav-cta):not(.nav-pill) { display: none; }
-  .top nav { gap: 0.5rem; }
-  .top .nav-cta, .top .nav-pill { padding: 0.4rem 0.85rem; font-size: 0.95rem; white-space: nowrap; }
+  .top nav a:not(.nav-cta):not(.nav-pill):not(.nav-keep) { display: none; }
+  .top nav { gap: 0.4rem; margin-left: auto; }
+  .top .nav-cta, .top .nav-pill { padding: 0.4rem 0.7rem; font-size: 0.9rem; white-space: nowrap; }
   .wordmark { white-space: nowrap; }
   .hero { display: block; min-height: 0; }
   .hero-photo { position: relative; width: 100%; height: 44svh; object-position: 50% 35%; }
@@ -468,7 +473,7 @@ button.thumb:hover::before { background: #F0B979; }
 
 /* Phones and tablets: section links on a second header row */
 .top .jump { display: none; }
-@media (max-width: 1000px) {
+@media (max-width: 1170px) {
   .top { flex-wrap: wrap; }
   .top .jump { display: flex; flex: 0 0 100%; justify-content: flex-start; gap: 1.75rem; overflow-x: auto; scrollbar-width: none; }
   .top nav.jump a:not(.nav-cta):not(.nav-pill) { display: block; padding: 0.6rem 0; opacity: 1; }
