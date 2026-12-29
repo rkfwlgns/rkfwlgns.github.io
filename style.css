@@ -491,3 +491,16 @@ button.thumb:hover::before { background: #F0B979; }
   .top nav .nav-cta, .top nav .nav-pill { padding: 0.35rem 0.55rem; font-size: 0.8rem; }
   .top nav.jump a:not(.nav-cta):not(.nav-pill) { font-size: 0.8rem; }
 }
+
+/* Back to top (to-top.js) */
+.to-top {
+  position: fixed; z-index: 7;
+  right: calc(1rem + env(safe-area-inset-right)); bottom: calc(1rem + env(safe-area-inset-bottom));
+  display: grid; place-items: center; width: 3rem; height: 3rem;
+  color: var(--chalk); background: var(--navy);
+  border: 1.5px solid rgba(241, 237, 230, 0.4); border-radius: 50%;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35); cursor: pointer;
+}
+.to-top:hover { border-color: var(--floor); color: var(--floor); }
+@media (max-width: 720px) { .foot { padding-bottom: 5rem; } }
+@media print { .to-top { display: none; } }
