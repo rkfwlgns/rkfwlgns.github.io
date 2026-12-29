@@ -9,7 +9,7 @@
    endpoint-patch-proof
 */
 window.BLOG_CATALOG = {
-  "_how_to_use": "Only posts in the posts list are live. Extra drafts live in posts-unpublished.json and are commented out of posts-data.js. After editing, regenerate blog/posts-data.js. Keep /blog/ as the listing URL.",
+  "_how_to_use": "Only posts in the posts list are live. Keep drafts out of this repo: it is public, and so is every file in it. After editing, regenerate blog/posts-data.js. Keep /blog/ as the listing URL.",
   "series": [
     {
       "id": "no-panic-briefings",
