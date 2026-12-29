@@ -452,3 +452,22 @@ button.thumb:hover::before { background: #F0B979; }
 @media (max-width: 345px) {
   .top nav .nav-cta, .top nav .nav-pill { padding: 0.35rem 0.6rem; font-size: 0.85rem; }
 }
+
+/* Homepage: scrolling settles on one section at a time, up or down. "proximity" and not
+   "mandatory": mandatory pulls short scrolls and swipes back, so visitors feel stuck.
+   The wheel script in index.html turns the page at a section's edge. */
+@media (min-height: 500px) {
+  .paged .hero, .paged .section, .paged .band { min-height: 100svh; align-content: center; }
+  .paged .join { min-height: calc(100svh - 8rem); align-content: center; }
+}
+@media (min-height: 500px) and (prefers-reduced-motion: no-preference) {
+  .paged { scroll-snap-type: y proximity; }
+  .paged main > section { scroll-snap-align: start; }
+}
+/* Touch: only the start of a section attracts the scroll, and the section already on screen lets go
+   (.here, set in index.html), so a short swipe is never pulled back. */
+@media (min-height: 500px) and (prefers-reduced-motion: no-preference) and (hover: none) {
+  .paged main > section { position: relative; scroll-snap-align: none; }
+  .paged main > section::before { content: ""; position: absolute; top: 0; left: 0; width: 1px; height: 1px; scroll-snap-align: start; }
+  .paged main > section.here::before { scroll-snap-align: none; }
+}
