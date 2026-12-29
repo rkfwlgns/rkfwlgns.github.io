@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="paged">
 <head>
   <meta name="google-site-verification" content="9UzWkUeWVyXoAdCgdpgFXIIjJkgp_bhAB6r48dVdFw0" />
   <meta charset="UTF-8" />
@@ -450,6 +450,67 @@
       new MutationObserver(sync).observe(track, { childList: true });
       sync();
     });
+    // Mouse wheel and trackpad: one scroll at a section's edge moves to the next or previous section.
+    // A section taller than the screen scrolls normally until its edge. Touch, keyboard and
+    // reduced-motion visitors keep the browser's own scrolling.
+    (function () {
+      var on = window.matchMedia && matchMedia('(min-height: 500px) and (prefers-reduced-motion: no-preference)');
+      if (!on) return;
+      var sections = document.querySelectorAll('main > section');
+      var SLACK = 60;            // overhang that is only empty padding
+      var moving = false, tail = false, lastSize = 0, lastTime = 0, timer;
+      function stop() { moving = false; clearTimeout(timer); }
+      function go(y) {
+        moving = tail = true;
+        clearTimeout(timer); timer = setTimeout(stop, 900);
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+      window.addEventListener('scrollend', stop);
+      window.addEventListener('wheel', function (e) {
+        if (!on.matches || e.ctrlKey || e.shiftKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        var view = window.innerHeight, y = window.scrollY;
+        var delta = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? view : 1);
+        var size = Math.abs(delta);
+        // A trackpad keeps sending shrinking events after the fingers lift: they are not a new scroll.
+        var fading = e.timeStamp - lastTime < 150 && (size < lastSize || (size === lastSize && size < 50));
+        lastSize = size; lastTime = e.timeStamp;
+        if (moving || (tail && fading)) { e.preventDefault(); return; }
+        tail = false;
+        var tops = Array.prototype.map.call(sections, function (s) { return s.getBoundingClientRect().top + y; });
+        var room, target, i;
+        if (delta > 0) {
+          for (i = 0; i < tops.length && tops[i] <= y + 2; i++);
+          if (i === tops.length) return;                 // last section: on to the footer
+          room = tops[i] - (y + view);
+          target = room > SLACK ? y + room : tops[i];
+        } else {
+          for (i = tops.length - 1; i >= 0 && tops[i] >= y - 2; i--);
+          if (i < 0) return;
+          var end = tops[i] + sections[i].offsetHeight;
+          var tall = end - tops[i] > view + SLACK;
+          room = end > y + 2 && tall ? y - tops[i] : 0;
+          target = room || !tall ? tops[i] : end - view;
+        }
+        if (room > SLACK && size < room) return;         // still reading a tall section
+        // The same swipe that read through a tall section rests at its edge, and the next one turns the page.
+        if (fading && room > 0) target = delta > 0 ? y + room : tops[i];
+        e.preventDefault();
+        go(target);
+      }, { passive: false });
+    })();
+    // Touch: the section a swipe has settled on stops attracting the scroll until it is half a screen away.
+    if (matchMedia('(hover: none)').matches) (function () {
+      var sections = document.querySelectorAll('main > section'), timer;
+      function settle() {
+        sections.forEach(function (s) {
+          var away = Math.abs(s.getBoundingClientRect().top);
+          if (away < 3) s.classList.add('here');
+          else if (away > window.innerHeight / 2) s.classList.remove('here');
+        });
+      }
+      window.addEventListener('scroll', function () { clearTimeout(timer); timer = setTimeout(settle, 120); }, { passive: true });
+      settle();
+    })();
     // Phones can't hover: colour each career photo once it is mostly on screen.
     if ('IntersectionObserver' in window && matchMedia('(hover: none)').matches) {
       var seen = new IntersectionObserver(function (entries) {
