@@ -460,14 +460,29 @@ button.thumb:hover::before { background: #F0B979; }
   .paged .hero, .paged .section, .paged .band { min-height: 100svh; align-content: center; }
   .paged .join { min-height: calc(100svh - 8rem); align-content: center; }
 }
-@media (min-height: 500px) and (prefers-reduced-motion: no-preference) {
+/* Not on touch screens: snapping feels sticky in Safari on iPhone. */
+@media (min-height: 500px) and (prefers-reduced-motion: no-preference) and (hover: hover) {
   .paged { scroll-snap-type: y proximity; }
   .paged main > section { scroll-snap-align: start; }
 }
-/* Touch: only the start of a section attracts the scroll, and the section already on screen lets go
-   (.here, set in index.html), so a short swipe is never pulled back. */
-@media (min-height: 500px) and (prefers-reduced-motion: no-preference) and (hover: none) {
-  .paged main > section { position: relative; scroll-snap-align: none; }
-  .paged main > section::before { content: ""; position: absolute; top: 0; left: 0; width: 1px; height: 1px; scroll-snap-align: start; }
-  .paged main > section.here::before { scroll-snap-align: none; }
+
+/* Phones and tablets: section links on a second header row */
+.top .jump { display: none; }
+@media (max-width: 1000px) {
+  .top { flex-wrap: wrap; }
+  .top .jump { display: flex; flex: 0 0 100%; justify-content: flex-start; gap: 1.75rem; overflow-x: auto; scrollbar-width: none; }
+  .top nav.jump a:not(.nav-cta):not(.nav-pill) { display: block; padding: 0.6rem 0; opacity: 1; }
+}
+@media (max-width: 720px) {
+  .top { row-gap: 0.25rem; }
+  .top .jump { justify-content: space-between; gap: 0.75rem; }
+  .top nav.jump a:not(.nav-cta):not(.nav-pill) { font-size: 0.875rem; }
+  .paged .hero::after { background: linear-gradient(0deg, var(--ink) 0%, rgba(14, 23, 38, 0) 22%), linear-gradient(180deg, rgba(14, 23, 38, 0.85) 0%, rgba(14, 23, 38, 0.7) 28%, rgba(14, 23, 38, 0) 48%); }
+}
+@media (max-width: 345px) {
+  .top { column-gap: 0.4rem; }
+  .top .wordmark { font-size: 0.85rem; }
+  .top nav { gap: 0.35rem; }
+  .top nav .nav-cta, .top nav .nav-pill { padding: 0.35rem 0.55rem; font-size: 0.8rem; }
+  .top nav.jump a:not(.nav-cta):not(.nav-pill) { font-size: 0.8rem; }
 }

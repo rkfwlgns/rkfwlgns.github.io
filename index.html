@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Sans+KR:wght@700&text=%EA%B0%88%EC%A7%80%ED%9B%88&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202612282030">
+  <link rel="stylesheet" href="style.css?v=202612290120">
   <!-- Facts for search engines. Keep in step with the page text, including the price. -->
   <script type="application/ld+json">
 {
@@ -120,6 +120,14 @@
       <a class="nav-pill nav-li" href="https://www.linkedin.com/in/alex-kal-766004454" target="_blank" rel="noopener">LinkedIn</a>
       <a class="nav-pill nav-li" href="https://x.com/alex_jihoon" target="_blank" rel="noopener">Follow on X</a>
       <a class="nav-cta" href="start.html?type=project">Work with me</a>
+    </nav>
+    <!-- Phones and tablets: the section links get their own row. Keep in step with the list above. -->
+    <nav class="jump" aria-label="Jump to a section">
+      <a href="#services">Services</a>
+      <a href="#work">Videos</a>
+      <a href="#projects">Projects</a>
+      <a href="#architecture">Case study</a>
+      <a href="#path">Experience</a>
     </nav>
   </header>
 
@@ -550,14 +558,16 @@
       if (!on) return;
       var sections = document.querySelectorAll('main > section');
       var SLACK = 60;            // overhang that is only empty padding
-      var moving = false, tail = false, lastSize = 0, lastTime = 0, timer;
+      var moving = false, tail = false, lastSize = 0, lastTime = 0, goal = 0, timer;
       function stop() { moving = false; clearTimeout(timer); }
       function go(y) {
-        moving = tail = true;
+        moving = tail = true; goal = Math.min(y, document.documentElement.scrollHeight - window.innerHeight);
         clearTimeout(timer); timer = setTimeout(stop, 900);
         window.scrollTo({ top: y, behavior: 'smooth' });
       }
+      // Older Safari has no scrollend event, so also stop waiting on arrival.
       window.addEventListener('scrollend', stop);
+      window.addEventListener('scroll', function () { if (moving && Math.abs(window.scrollY - goal) < 2) stop(); }, { passive: true });
       window.addEventListener('wheel', function (e) {
         if (!on.matches || e.ctrlKey || e.shiftKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
         var view = window.innerHeight, y = window.scrollY;
@@ -589,19 +599,6 @@
         e.preventDefault();
         go(target);
       }, { passive: false });
-    })();
-    // Touch: the section a swipe has settled on stops attracting the scroll until it is half a screen away.
-    if (matchMedia('(hover: none)').matches) (function () {
-      var sections = document.querySelectorAll('main > section'), timer;
-      function settle() {
-        sections.forEach(function (s) {
-          var away = Math.abs(s.getBoundingClientRect().top);
-          if (away < 3) s.classList.add('here');
-          else if (away > window.innerHeight / 2) s.classList.remove('here');
-        });
-      }
-      window.addEventListener('scroll', function () { clearTimeout(timer); timer = setTimeout(settle, 120); }, { passive: true });
-      settle();
     })();
     // Phones can't hover: colour each career photo once it is mostly on screen.
     if ('IntersectionObserver' in window && matchMedia('(hover: none)').matches) {
